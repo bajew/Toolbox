@@ -13,7 +13,7 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    max-height: 100%;
+    height: 100%;
 }
 
 /* Tool controls */
@@ -62,9 +62,9 @@
 .dtf-editor-panel {
     display: flex;
     flex-direction: column;
-    gap: var(--dt-spacing-xs);
     flex: 1;
     min-height: 0;
+    height: 100%;
 }
 
 .dtf-panel-header {
@@ -92,7 +92,7 @@
 
 .dtf-editor-input, 
 .dtf-editor-output {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 200px;
     padding: var(--dt-spacing-md);
     border: 1px solid var(--dt-color-border);
