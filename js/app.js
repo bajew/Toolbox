@@ -1202,18 +1202,26 @@ function initCsvViewer() {
             });
         });
         
-        // Filter inputs
+        // Filter inputs (with debouncing to prevent focus loss)
+        const filterTimeouts = {};
         document.querySelectorAll('.filter-input').forEach(input => {
             input.addEventListener('input', (e) => {
                 const col = e.target.dataset.col;
                 const value = e.target.value;
                 
-                if (columnFilters[col]) {
-                    columnFilters[col].value = value;
+                // Clear existing timeout
+                if (filterTimeouts[col]) {
+                    clearTimeout(filterTimeouts[col]);
                 }
                 
-                currentPage = 0;
-                renderTable();
+                // Debounce the filter update
+                filterTimeouts[col] = setTimeout(() => {
+                    if (columnFilters[col]) {
+                        columnFilters[col].value = value;
+                    }
+                    currentPage = 0;
+                    renderTable();
+                }, 200);
             });
         });
         
