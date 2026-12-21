@@ -83,11 +83,11 @@ function initNavigation() {
  */
 function handleSearch(e) {
     const query = e.target.value.toLowerCase().trim();
-    const toolCards = document.querySelectorAll('.tool-card');
+    const toolCards = document.querySelectorAll('.dts-tool-card');
     
     toolCards.forEach(card => {
-        const name = card.querySelector('.tool-name')?.textContent.toLowerCase() || '';
-        const description = card.querySelector('.tool-description')?.textContent.toLowerCase() || '';
+        const name = card.querySelector('.dts-tool-name')?.textContent.toLowerCase() || '';
+        const description = card.querySelector('.dts-tool-description')?.textContent.toLowerCase() || '';
         
         if (query === '' || name.includes(query) || description.includes(query)) {
             card.style.display = '';
