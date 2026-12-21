@@ -2,9 +2,13 @@
 
 Track of items that need to be addressed during development.
 
+## Completed
+
+- [x] **Rework Icons for Formatter tools** - Created PWA icons (192x192, 512x512) with toolbox symbol
+
 ## Pending Tasks
 
-- [ ] **Rework Icons for Formatter tools** - Improve SVG icons for JSON, XML, and SQL formatters to be more distinctive and visually appealing
+- [ ] **Improve SVG icons for JSON, XML, SQL formatters** - Make tool-specific icons more distinctive in the dashboard
 
 ## Notes
 
