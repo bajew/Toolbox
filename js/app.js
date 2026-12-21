@@ -106,7 +106,7 @@ function initJsonFormatter() {
                     <label for="json-mode">Mode:</label>
                     <select id="json-mode">
                         <option value="extract">Extract</option>
-                        <option value="format_in_place">Format In Place</option>
+                        <option value="format_in_place" selected>Format In Place</option>
                         <option value="format">Format</option>
                         <option value="recover">Recover</option>
                     </select>

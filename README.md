@@ -103,6 +103,29 @@ Toolbox/
     └── icon-512.png    # PWA icon (512x512)
 ```
 
+## 🧪 Local Testing
+
+**Important:** PWA features (Service Worker, offline caching) require HTTP/HTTPS protocol and won't work with `file://` due to browser CORS restrictions.
+
+### Start Local Server
+
+**Windows:**
+```bash
+start-server.bat
+```
+
+**Manual (Python):**
+```bash
+python -m http.server 8080
+```
+
+**Manual (Node.js):**
+```bash
+npx serve -p 8080
+```
+
+Then open: `http://localhost:8080`
+
 ## 🚧 Current Status
 
 ### Completed
@@ -111,9 +134,9 @@ Toolbox/
 - ✅ Dark/light theme toggle
 - ✅ PWA setup with offline support
 - ✅ GitHub Pages ready
+- ✅ JSON Formatter (one-panel UI with background processing)
 
 ### In Progress
-- 🔄 JSON Formatter
 - 🔄 XML Formatter
 - 🔄 SQL Formatter
 - 🔄 CSV Viewer
