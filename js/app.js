@@ -138,7 +138,7 @@ function initJsonFormatter() {
                     Format
                 </button>
                 <button id="json-undo" class="btn-secondary" title="Undo (Ctrl+Z)" disabled>
-                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9.9l8-4.14c.9.35 1.95.54 3 .54 6.08 0 11-5 11-11H21c0 6.08-4.92 11-11 11v-5z"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                     Undo
                 </button>
                 <button id="json-copy" class="btn-secondary" title="Copy to clipboard">
