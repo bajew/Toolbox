@@ -853,13 +853,13 @@ function initCsvViewer() {
     csvDiv.className = 'csv-viewer';
     csvDiv.innerHTML = `
         <div class="converter-tabs">
-            <button class="tab-btn active" data-tab="csv-input">Input</button>
-            <button class="tab-btn" data-tab="csv-table">Table</button>
+            <button class="tab-btn active" data-tab="input">Input</button>
+            <button class="tab-btn" data-tab="table">Table</button>
         </div>
         
         <div class="converter-content">
             <!-- Input Tab -->
-            <div class="tab-pane active" id="csv-input">
+            <div class="tab-pane active" id="csv-input-pane">
                 <div class="input-group">
                     <label for="csv-input-area">CSV Data:</label>
                     <textarea id="csv-input-area" placeholder="Paste your CSV data here...&#10;Example:&#10;Name,Age,City&#10;John,30,NYC&#10;Jane,25,LA" wrap="off"></textarea>
@@ -897,7 +897,7 @@ function initCsvViewer() {
             </div>
             
             <!-- Table Tab -->
-            <div class="tab-pane" id="csv-table">
+            <div class="tab-pane" id="csv-table-pane">
                 <!-- Search and Filters -->
                 <div class="csv-controls">
                     <div class="search-box">
@@ -974,7 +974,7 @@ function initCsvViewer() {
             tabPanes.forEach(p => p.classList.remove('active'));
             
             btn.classList.add('active');
-            document.getElementById(`csv-${tabId}`).classList.add('active');
+            document.getElementById(`csv-${tabId}-pane`).classList.add('active');
         });
     });
     
@@ -1013,7 +1013,7 @@ function initCsvViewer() {
             document.getElementById('csv-export-btn').disabled = false;
             
             // Switch to table tab
-            document.querySelector('[data-tab="csv-table"]').click();
+            document.querySelector('[data-tab="table"]').click();
             renderTable();
         } else {
             csvParseResult.style.display = 'none';
