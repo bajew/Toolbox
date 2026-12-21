@@ -216,13 +216,13 @@ function initJsonFormatter() {
         formatBtn.disabled = show;
     }
     
-    // Switch to output mode
+    // Switch to output mode (keep editable)
     function switchToOutput() {
         isOutputMode = true;
         editorLabel.textContent = 'Output';
         editor.classList.remove('editor-input');
         editor.classList.add('editor-output');
-        editor.readOnly = true;
+        // Keep editor editable for further editing and reformatting
         undoBtn.disabled = false;
     }
     
@@ -232,7 +232,6 @@ function initJsonFormatter() {
         editorLabel.textContent = 'Input';
         editor.classList.remove('editor-output');
         editor.classList.add('editor-input');
-        editor.readOnly = false;
         undoBtn.disabled = true;
         editor.focus();
     }
@@ -579,13 +578,13 @@ function initXmlFormatter() {
         formatBtn.disabled = show;
     }
     
-    // Switch to output mode
+    // Switch to output mode (keep editable)
     function switchToOutput() {
         isOutputMode = true;
         editorLabel.textContent = 'Output';
         editor.classList.remove('editor-input');
         editor.classList.add('editor-output');
-        editor.readOnly = true;
+        // Keep editor editable for further editing and reformatting
         undoBtn.disabled = false;
     }
     
@@ -595,7 +594,6 @@ function initXmlFormatter() {
         editorLabel.textContent = 'Input';
         editor.classList.remove('editor-output');
         editor.classList.add('editor-input');
-        editor.readOnly = false;
         undoBtn.disabled = true;
         editor.focus();
     }
@@ -945,13 +943,13 @@ function initSqlFormatter() {
         formatBtn.disabled = show;
     }
     
-    // Switch to output mode
+    // Switch to output mode (keep editable)
     function switchToOutput() {
         isOutputMode = true;
         editorLabel.textContent = 'Output';
         editor.classList.remove('editor-input');
         editor.classList.add('editor-output');
-        editor.readOnly = true;
+        // Keep editor editable for further editing and reformatting
         undoBtn.disabled = false;
     }
     
@@ -961,7 +959,6 @@ function initSqlFormatter() {
         editorLabel.textContent = 'Input';
         editor.classList.remove('editor-output');
         editor.classList.add('editor-input');
-        editor.readOnly = false;
         undoBtn.disabled = true;
         editor.focus();
     }
