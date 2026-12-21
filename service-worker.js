@@ -2,7 +2,7 @@
  * Developer Toolbox - Service Worker
  * 
  * Handles offline caching and updates for the PWA.
- * Version: 1.0.19
+ * Version: 1.0.20
  * 
  * This service worker implements a cache-first strategy with
  * background updates (stale-while-revalidate) for optimal
