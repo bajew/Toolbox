@@ -104,30 +104,33 @@ const CsvViewer = (() => {
                         i += delimMatch.length;
                         continue;
                     }
-                } else if (char === '\r') {
-                    // Handle CRLF
-                    if (i + 1 < len && text[i + 1] === '\n') {
-                        i += 2;
-                    } else {
+                    
+                    // Check for line endings
+                    if (char === '\r') {
+                        // Handle CRLF
+                        if (i + 1 < len && text[i + 1] === '\n') {
+                            i += 2;
+                        } else {
+                            i++;
+                        }
+                        currentRow.push(currentField);
+                        currentField = '';
+                        rows.push(currentRow);
+                        currentRow = [];
+                        continue;
+                    } else if (char === '\n') {
+                        // End of row
                         i++;
+                        currentRow.push(currentField);
+                        currentField = '';
+                        rows.push(currentRow);
+                        currentRow = [];
+                        continue;
+                    } else {
+                        currentField += char;
+                        i++;
+                        continue;
                     }
-                    currentRow.push(currentField);
-                    currentField = '';
-                    rows.push(currentRow);
-                    currentRow = [];
-                    continue;
-                } else if (char === '\n') {
-                    // End of row
-                    i++;
-                    currentRow.push(currentField);
-                    currentField = '';
-                    rows.push(currentRow);
-                    currentRow = [];
-                    continue;
-                } else {
-                    currentField += char;
-                    i++;
-                    continue;
                 }
             }
         }
