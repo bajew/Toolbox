@@ -8,14 +8,9 @@ Track of items that need to be addressed during development.
 - [x] **Move Tool Name into App Shell Header** - Relocated tool title to header bar, removed redundant tool-header
 - [x] **One Panel UI for Formatters** - Single textarea that switches between Input/Output modes
 - [x] **Background Processing** - Loading spinner with cancel support for large files
+- [x] **Improve SVG icons for JSON, XML, SQL, CSV formatters** - Created distinctive tool-specific icons
 
 ## Pending Tasks
-
-- [ ] **Improve SVG icons for JSON, XML, SQL formatters** - Make tool-specific icons more distinctive in the dashboard
-  - [ ] JSON Icon should feature curly braces `{}`
-  - [ ] XML Icon should feature diamond brackets with slash like self-closing element `/>`
-  - [ ] SQL Icon should feature the acronym SQL in retro font like a seven segment digital watch
-  - [ ] CSV Icon should feature tabular data
   
 
 ## Notes
