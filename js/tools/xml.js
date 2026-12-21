@@ -538,12 +538,13 @@ const XmlFormatter = (() => {
     /**
      * Process XML based on mode
      * @param {string} input - Input text
-     * @param {string} mode - Processing mode
-     * @param {Object} options - Processing options
+     * @param {Object} options - Processing options including mode
+     * @param {Object} cancelToken - Cancel token
      * @returns {Object} Processing result
      */
-    function process(input, mode = MODE.FORMAT_IN_PLACE, options = {}) {
-        const indentSize = options.indentSize || 4;
+    function process(input, options = {}, cancelToken = null) {
+        const mode = options.mode || MODE.FORMAT_IN_PLACE;
+        const indentSize = options.indent || 4;
         const spans = findXmlSpans(input);
 
         console.log(`[XML Scanner] Found ${spans.length} XML fragment(s)`, spans);
