@@ -85,6 +85,182 @@ function handleSearch(e) {
 }
 
 /**
+ * Initialize JSON Formatter tool
+ */
+function initJsonFormatter() {
+    if (typeof JsonFormatter === 'undefined') return;
+    
+    const container = document.getElementById('tool-container');
+    if (!container) return;
+    
+    container.innerHTML = `
+        <div class="json-formatter">
+            <div class="tool-controls">
+                <div class="control-group">
+                    <label for="json-mode">Mode:</label>
+                    <select id="json-mode">
+                        <option value="extract">Extract</option>
+                        <option value="format_in_place">Format In Place</option>
+                        <option value="format">Format</option>
+                        <option value="recover">Recover</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="json-indent">Indent:</label>
+                    <select id="json-indent">
+                        <option value="2">2 spaces</option>
+                        <option value="4">4 spaces</option>
+                    </select>
+                </div>
+                <button id="json-format" class="btn-primary" title="Format JSON">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    Format
+                </button>
+                <button id="json-copy" class="btn-secondary" title="Copy output">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    Copy
+                </button>
+                <button id="json-clear" class="btn-secondary" title="Clear all">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    Clear
+                </button>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <label for="json-input">Input</label>
+                    <span class="panel-info" id="json-input-info">Paste JSON or log text</span>
+                </div>
+                <textarea 
+                    id="json-input" 
+                    class="editor-input" 
+                    placeholder="Paste your JSON or log text here..." 
+                    spellcheck="false"
+                ></textarea>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <label for="json-output">Output</label>
+                    <span class="panel-info" id="json-output-info">0 payloads found</span>
+                </div>
+                <textarea 
+                    id="json-output" 
+                    class="editor-output" 
+                    readonly 
+                    placeholder="Formatted output will appear here..."
+                ></textarea>
+            </div>
+        </div>
+    `;
+    
+    // Get elements
+    const modeSelect = document.getElementById('json-mode');
+    const indentSelect = document.getElementById('json-indent');
+    const formatBtn = document.getElementById('json-format');
+    const copyBtn = document.getElementById('json-copy');
+    const clearBtn = document.getElementById('json-clear');
+    const input = document.getElementById('json-input');
+    const output = document.getElementById('json-output');
+    const inputInfo = document.getElementById('json-input-info');
+    const outputInfo = document.getElementById('json-output-info');
+    
+    // Format function
+    function doFormat() {
+        const inputText = input.value;
+        if (!inputText.trim()) {
+            output.value = '';
+            outputInfo.textContent = 'No input';
+            return;
+        }
+        
+        const mode = modeSelect.value;
+        const indentSize = parseInt(indentSelect.value);
+        const options = { indentSize: indentSize };
+        
+        const result = JsonFormatter.process(inputText, mode, options);
+        
+        if (result.mode === 'extract') {
+            if (result.results.length > 0) {
+                output.value = result.results.map(r => r.json).join('\n\n');
+                outputInfo.textContent = `${result.count} payload(s) found`;
+            } else {
+                output.value = 'No valid JSON found';
+                outputInfo.textContent = 'No JSON detected';
+            }
+        } else {
+            output.value = result.result || result.formatted || '';
+            outputInfo.textContent = mode === 'format_in_place' ? 'Formatted in place' : 'Formatted';
+        }
+        
+        inputInfo.textContent = `${inputText.length} characters`;
+    }
+    
+    // Copy function
+    async function doCopy() {
+        const text = output.value;
+        if (!text) return;
+        
+        try {
+            await navigator.clipboard.writeText(text);
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+            }, 2000);
+        } catch (err) {
+            // Fallback for older browsers
+            output.select();
+            document.execCommand('copy');
+        }
+    }
+    
+    // Clear function
+    function doClear() {
+        input.value = '';
+        output.value = '';
+        inputInfo.textContent = 'Paste JSON or log text';
+        outputInfo.textContent = '0 payloads found';
+        input.focus();
+    }
+    
+    // Event listeners
+    formatBtn.addEventListener('click', doFormat);
+    copyBtn.addEventListener('click', doCopy);
+    clearBtn.addEventListener('click', doClear);
+    
+    // Keyboard shortcuts
+    input.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            doFormat();
+        }
+    });
+    
+    // Auto-focus input
+    input.focus();
+}
+
+/**
+ * Tool component registry
+ */
+const TOOL_COMPONENTS = {
+    'json-formatter': initJsonFormatter
+};
+
+/**
+ * Initialize tool components when mounted
+ */
+window.addEventListener('tool-mounted', (e) => {
+    const { toolId, component } = e.detail;
+    const initFn = TOOL_COMPONENTS[component];
+    
+    if (initFn) {
+        initFn();
+    }
+});
+
+/**
  * Register Service Worker for PWA functionality
  */
 function registerServiceWorker() {

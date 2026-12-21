@@ -168,12 +168,19 @@ const Router = (() => {
                     <p class="tool-description">${tool.description}</p>
                 </header>
                 <div id="tool-container" class="tool-container">
-                    <p class="tool-placeholder">Tool: ${tool.name} (Not yet implemented)</p>
+                    <!-- Tool component will be mounted here -->
                 </div>
             </div>
         `;
         
         document.title = `${tool.name} - Developer Toolbox`;
+        
+        // Dispatch custom event for tool initialization
+        setTimeout(() => {
+            window.dispatchEvent(new CustomEvent('tool-mounted', { 
+                detail: { toolId: tool.id, component: tool.component }
+            }));
+        }, 0);
     }
 
     /**

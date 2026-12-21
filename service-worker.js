@@ -26,6 +26,7 @@ const PRECACHE_URLS = [
     './js/app.js',
     './js/router.js',
     './js/tool-registry.js',
+    './js/tools/json.js',
     './icons/icon-192.png',
     './icons/icon-512.png'
 ];
