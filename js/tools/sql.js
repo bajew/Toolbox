@@ -317,7 +317,11 @@ const SqlFormatter = (() => {
                 
                 // SELECT starts the column list - increase indent for columns
                 if (keyword === 'SELECT') {
-                    flushLine();
+                    // Don't indent if SELECT is at the start of the file
+                    const isAtStart = lines.length === 0 || (lines.length === 1 && lines[0].trim() === '');
+                    if (!isAtStart) {
+                        flushLine();
+                    }
                     indentLevel++;
                     addToken(token);
                     continue;

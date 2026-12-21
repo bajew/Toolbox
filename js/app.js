@@ -536,7 +536,7 @@ function initSqlFormatter() {
                 editorInfo.textContent = 'Formatted (with issues)';
             }
         },
-        example: `SELECT e.ID, e.Name, d.DepartmentName FROM Employees e INNER JOIN Departments d ON e.DepartmentID = d.ID WHERE e.Salary > 50000 ORDER BY e.Name`,
+        example: `SELECT e.FirstName + ' ' + e.LastName AS FullName, d.DepartmentName, e.Salary, CASE WHEN e.Salary > 50000 THEN 'High' WHEN e.Salary > 30000 THEN 'Medium' ELSE 'Low' END AS SalaryLevel FROM Employees e INNER JOIN Departments d ON e.DepartmentID = d.DepartmentID WHERE e.Salary > 25000 ORDER BY e.Salary DESC`,
         infoContent: ''
     });
 }
