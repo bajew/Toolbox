@@ -29,9 +29,29 @@ const CsvViewer = (() => {
     };
 
     /**
+     * Check if delimiter matches at current position
+     * @param {string} text - Text to check
+     * @param {string} delimiter - Delimiter string (can be multi-character)
+     * @param {number} pos - Current position
+     * @returns {object} { matched: boolean, length: number }
+     */
+    function matchesDelimiter(text, delimiter, pos) {
+        if (delimiter.length === 1) {
+            return { matched: text[pos] === delimiter, length: 1 };
+        }
+        
+        // Multi-character delimiter check
+        if (pos + delimiter.length <= text.length) {
+            const substring = text.substring(pos, pos + delimiter.length);
+            return { matched: substring === delimiter, length: delimiter.length };
+        }
+        return { matched: false, length: 0 };
+    }
+    
+    /**
      * Parse CSV text using state machine
      * @param {string} text - Raw CSV text
-     * @param {string} delimiter - Delimiter character
+     * @param {string} delimiter - Delimiter string (can be multi-character)
      * @returns {object} { success, rows, error, stats }
      */
     function parseCSV(text, delimiter = DELIMITERS.COMMA) {
@@ -74,12 +94,16 @@ const CsvViewer = (() => {
                     inQuotes = true;
                     i++;
                     continue;
-                } else if (char === delimiter) {
-                    // End of field
-                    currentRow.push(currentField);
-                    currentField = '';
-                    i++;
-                    continue;
+                } else {
+                    // Check for delimiter (supports multi-character)
+                    const delimMatch = matchesDelimiter(text, delimiter, i);
+                    if (delimMatch.matched) {
+                        // End of field
+                        currentRow.push(currentField);
+                        currentField = '';
+                        i += delimMatch.length;
+                        continue;
+                    }
                 } else if (char === '\r') {
                     // Handle CRLF
                     if (i + 1 < len && text[i + 1] === '\n') {

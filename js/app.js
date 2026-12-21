@@ -870,7 +870,12 @@ function initCsvViewer() {
                             <option value=";">Semicolon (;)</option>
                             <option value="&#9;">Tab</option>
                             <option value="|">Pipe (|)</option>
+                            <option value="custom">Custom...</option>
                         </select>
+                    </div>
+                    <div class="option-group" id="csv-custom-delimiter-group" style="display: none;">
+                        <label for="csv-custom-delimiter">Custom:</label>
+                        <input type="text" id="csv-custom-delimiter" placeholder="e.g. // or ||" maxlength="10" style="width: 80px;">
                     </div>
                     <div class="option-group">
                         <label for="csv-header">Header:</label>
@@ -983,6 +988,19 @@ function initCsvViewer() {
         });
     });
     
+    // Custom delimiter toggle
+    const csvCustomDelimiterGroup = document.getElementById('csv-custom-delimiter-group');
+    const csvCustomDelimiter = document.getElementById('csv-custom-delimiter');
+    
+    csvDelimiter.addEventListener('change', () => {
+        if (csvDelimiter.value === 'custom') {
+            csvCustomDelimiterGroup.style.display = 'inline-flex';
+            csvCustomDelimiter.focus();
+        } else {
+            csvCustomDelimiterGroup.style.display = 'none';
+        }
+    });
+    
     // Parse CSV
     const csvInputArea = document.getElementById('csv-input-area');
     const csvDelimiter = document.getElementById('csv-delimiter');
@@ -994,7 +1012,19 @@ function initCsvViewer() {
     
     function doParse() {
         const input = csvInputArea.value.trim();
-        const delimiter = csvDelimiter.value;
+        let delimiter = csvDelimiter.value;
+        
+        // Use custom delimiter if selected
+        if (delimiter === 'custom') {
+            delimiter = csvCustomDelimiter.value;
+            if (!delimiter) {
+                csvParseError.textContent = 'Please enter a custom delimiter';
+                csvParseError.style.display = 'block';
+                csvParseResult.style.display = 'none';
+                return;
+            }
+        }
+        
         const headerMode = csvHeader.value;
         
         const result = CsvViewer.process({ input, delimiter, headerMode });
