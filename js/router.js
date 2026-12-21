@@ -139,7 +139,7 @@ const Router = (() => {
             ? TOOL_REGISTRY.getActiveCategories().filter(c => c.id === activeCategory)
             : TOOL_REGISTRY.getActiveCategories();
         
-        let html = '<div class="dashboard">';
+        let html = '<div class="dts-dashboard">';
         
         categories.forEach(category => {
             html += `
