@@ -65,6 +65,9 @@
         </footer>
     </div>
     
-    <script type="module" src="js/app.js"></script>
+    <!-- Load scripts in order (no ES modules for offline compatibility) -->
+    <script src="js/tool-registry.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Test</title>
+    <style>
+        :root {
+            --bg-color: white;
+            --text-color: black;
+        }
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --text-color: #eaeaea;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s;
+            padding: 20px;
+            font-family: sans-serif;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Theme Toggle Test</h1>
+    <p>If the background turns dark when you click the button, the theme is working!</p>
+    <button id="test-theme">Toggle Theme</button>
+    <p>Current theme: <span id="theme-display">light</span></p>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('test-theme');
+            const display = document.getElementById('theme-display');
+            
+            console.log('Test page loaded');
+            console.log('Button element:', button);
+            
+            if (button) {
+                button.addEventListener('click', () => {
+                    console.log('Button clicked!');
+                    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    display.textContent = newTheme;
+                    console.log('Theme changed to:', newTheme);
+                });
+                console.log('Event listener attached');
+            } else {
+                console.error('Button not found!');
+            }
+        });
+    </script>
+</body>
+</html>
