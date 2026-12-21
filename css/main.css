@@ -123,6 +123,12 @@ header {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.header-title:hover {
+    color: var(--color-accent);
 }
 
 .header-title svg {

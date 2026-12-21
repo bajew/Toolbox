@@ -1492,6 +1492,13 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     Router.initRouter();
     
+    // Add click handler to header title to navigate to dashboard
+    document.querySelector('.header-title').addEventListener('click', (e) => {
+        // Prevent triggering when clicking on the theme button
+        if (e.target.closest('#theme-toggle')) return;
+        Router.navigateTo({ type: 'home' });
+    });
+    
     // Check for last used tool and navigate if on home
     const lastTool = Router.getLastUsedTool();
     if (lastTool && !window.location.hash) {
