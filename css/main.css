@@ -905,7 +905,8 @@ footer {
 
 /* Formatter containers */
 .json-formatter,
-.xml-formatter {
+.xml-formatter,
+.sql-formatter {
     position: relative;
     display: flex;
     flex-direction: column;
