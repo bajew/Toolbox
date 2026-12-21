@@ -335,6 +335,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-lg);
+    flex: 1;
     animation: slideIn var(--transition-normal) ease-out;
 }
 
