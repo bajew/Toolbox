@@ -232,6 +232,9 @@ main {
 
 #main-content {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 /* ============== Dashboard ============== */
