@@ -1,0 +1,145 @@
+/* Developer Toolbox - Formatter Styles
+ * JSON, XML, SQL Formatters (dtf- prefix)
+ */
+
+/* Formatter containers */
+.dtf-json-formatter,
+.dtf-xml-formatter,
+.dtf-sql-formatter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    flex: 1;
+    min-height: 0;
+}
+
+/* Tool controls */
+.dtf-tool-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-md);
+}
+
+.dtf-control-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.dtf-control-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+.dtf-control-group select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.dtf-control-group select:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+/* Editor panels */
+.dtf-editor-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    flex: 1;
+    min-height: 0;
+}
+
+.dtf-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    border: 1px solid var(--color-border);
+    border-bottom: none;
+    flex-shrink: 0;
+}
+
+.dtf-panel-header label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.dtf-panel-info {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.dtf-editor-input, 
+.dtf-editor-output {
+    flex: 1;
+    min-height: 400px;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    resize: none;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.dtf-editor-input:focus, 
+.dtf-editor-output:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+.dtf-editor-output {
+    background-color: var(--color-bg-secondary);
+    cursor: text;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dtf-tool-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .dtf-control-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .dtf-btn-primary, 
+    .dtf-btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .dtf-editor-panel {
+        min-height: 200px;
+    }
+    
+    .dtf-editor-input,
+    .dtf-editor-output {
+        min-height: 200px;
+    }
+}

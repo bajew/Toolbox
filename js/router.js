@@ -143,19 +143,19 @@ const Router = (() => {
         
         categories.forEach(category => {
             html += `
-                <section class="category-section" aria-labelledby="${category.id}-heading">
-                    <h2 id="${category.id}-heading" class="category-title">
-                        ${getIconSvg(category.icon, 'category-icon')} ${category.name}
+                <section class="dts-category-section" aria-labelledby="${category.id}-heading">
+                    <h2 id="${category.id}-heading" class="dts-category-title">
+                        ${getIconSvg(category.icon, 'dts-category-icon')} ${category.name}
                     </h2>
-                    <div class="tool-grid">
+                    <div class="dts-tool-grid">
             `;
             
             TOOL_REGISTRY.getToolsByCategory(category.id).forEach(tool => {
                 html += `
-                    <a href="#tool/${tool.id}" class="tool-card" data-tool-id="${tool.id}">
-                        <div class="tool-icon">${getIconSvg(tool.icon, 'tool-icon')}</div>
-                        <h3 class="tool-name">${tool.name}</h3>
-                        <p class="tool-description">${tool.description}</p>
+                    <a href="#tool/${tool.id}" class="dts-tool-card" data-tool-id="${tool.id}">
+                        <div class="dts-tool-icon">${getIconSvg(tool.icon, 'dts-tool-icon')}</div>
+                        <h3 class="dts-tool-name">${tool.name}</h3>
+                        <p class="dts-tool-description">${tool.description}</p>
                     </a>
                 `;
             });
@@ -171,7 +171,7 @@ const Router = (() => {
         document.title = 'Developer Toolbox';
         
         // Reset header title
-        const headerTitle = document.querySelector('.header-title span');
+        const headerTitle = document.querySelector('.dts-header-title span');
         if (headerTitle) {
             headerTitle.textContent = 'Developer Toolbox';
         }
@@ -185,13 +185,13 @@ const Router = (() => {
         if (!container) return;
         
         container.innerHTML = `
-            <div class="tool-view" data-tool="${tool.id}">
-                <nav class="breadcrumb">
-                    <button class="breadcrumb-item" onclick="Router.navigateTo({ type: 'home' })">Dashboard</button>
-                    <span class="breadcrumb-separator">/</span>
-                    <span class="breadcrumb-current">${tool.name}</span>
+            <div class="dts-tool-view" data-tool="${tool.id}">
+                <nav class="dts-breadcrumb">
+                    <button class="dts-breadcrumb-item" onclick="Router.navigateTo({ type: 'home' })">Dashboard</button>
+                    <span class="dts-breadcrumb-separator">/</span>
+                    <span class="dts-breadcrumb-current">${tool.name}</span>
                 </nav>
-                <div id="tool-container" class="tool-container">
+                <div id="tool-container" class="dts-tool-container">
                     <!-- Tool component will be mounted here -->
                 </div>
             </div>
@@ -200,7 +200,7 @@ const Router = (() => {
         document.title = `${tool.name} - Developer Toolbox`;
         
         // Set header title
-        const headerTitle = document.querySelector('.header-title span');
+        const headerTitle = document.querySelector('.dts-header-title span');
         if (headerTitle) {
             headerTitle.textContent = tool.name;
         }

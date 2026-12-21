@@ -1,0 +1,138 @@
+/* Developer Toolbox - Tool View Styles
+ * Common styles for all tool views
+ */
+
+/* Tool View Container */
+.dts-tool-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    flex: 1;
+    animation: dts-slideIn var(--transition-normal) ease-out;
+}
+
+@keyframes dts-slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Breadcrumb */
+.dts-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+.dts-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--color-accent);
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.dts-breadcrumb-item:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+}
+
+.dts-breadcrumb-separator {
+    color: var(--color-text-muted);
+}
+
+.dts-breadcrumb-current {
+    color: var(--color-text-primary);
+}
+
+/* Tool header */
+.dts-tool-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.dts-tool-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.dts-tool-header h1 svg {
+    width: 40px;
+    height: 40px;
+    color: var(--color-accent);
+}
+
+.dts-tool-header .dts-tool-description {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+
+/* Tool container */
+.dts-tool-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.dts-tool-placeholder {
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--color-text-secondary);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--border-radius-lg);
+    border: 2px dashed var(--color-border);
+}
+
+/* Back button in tool view */
+.dts-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.dts-back-button:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-light);
+}
+
+.dts-back-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dts-tool-header h1 {
+        font-size: 1.5rem;
+    }
+}

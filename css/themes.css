@@ -1,0 +1,152 @@
+/* Developer Toolbox - Theme Variables
+ * Customize these variables to change the color scheme
+ * 
+ * Usage: Modify the values below to create your own theme
+ * Then load this file in index.html
+ */
+
+:root {
+    /* ========== Primary Colors ========== */
+    --dt-color-primary: #0d6efd;
+    --dt-color-primary-hover: #0b5ed7;
+    --dt-color-primary-light: #cfe2ff;
+    
+    /* ========== Background Colors ========== */
+    --dt-color-bg-1: #ffffff;
+    --dt-color-bg-2: #f8f9fa;
+    --dt-color-bg-3: #ffffff;
+    
+    /* ========== Text Colors ========== */
+    --dt-color-text-1: #212529;
+    --dt-color-text-2: #6c757d;
+    --dt-color-text-3: #adb5bd;
+    
+    /* ========== Semantic Colors ========== */
+    --dt-color-success: #198754;
+    --dt-color-warning: #ffc107;
+    --dt-color-danger: #dc3545;
+    --dt-color-info: #0dcaf0;
+    
+    /* ========== Border Colors ========== */
+    --dt-color-border: #dee2e6;
+    --dt-color-border-focus: #80bdff;
+    
+    /* ========== Typography ========== */
+    --dt-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --dt-font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+    --dt-font-size-base: 16px;
+    --dt-line-height-base: 1.5;
+    
+    /* ========== Spacing ========== */
+    --dt-spacing-xs: 0.25rem;
+    --dt-spacing-sm: 0.5rem;
+    --dt-spacing-md: 1rem;
+    --dt-spacing-lg: 1.5rem;
+    --dt-spacing-xl: 2rem;
+    --dt-spacing-2xl: 3rem;
+    
+    /* ========== Borders & Radius ========== */
+    --dt-border-radius: 8px;
+    --dt-border-radius-lg: 12px;
+    --dt-border-radius-full: 9999px;
+    
+    /* ========== Shadows ========== */
+    --dt-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.04);
+    --dt-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --dt-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --dt-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --dt-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+    
+    /* ========== Transitions ========== */
+    --dt-transition-fast: 150ms ease;
+    --dt-transition-normal: 250ms ease;
+    --dt-transition-slow: 350ms ease;
+    
+    /* ========== Layout ========== */
+    --dt-header-height: 60px;
+    --dt-z-index-dropdown: 100;
+    --dt-z-index-sticky: 200;
+    --dt-z-index-fixed: 300;
+    --dt-z-index-modal-backdrop: 400;
+    --dt-z-index-modal: 500;
+    --dt-z-index-popover: 600;
+    --dt-z-index-tooltip: 700;
+}
+
+/* ========== Dark Theme ========== */
+[data-theme="dark"] {
+    /* ========== Primary Colors ========== */
+    --dt-color-primary: #4cc9f0;
+    --dt-color-primary-hover: #3db5d9;
+    --dt-color-primary-light: #1a3a4a;
+    
+    /* ========== Background Colors ========== */
+    --dt-color-bg-1: #0f0f23;
+    --dt-color-bg-2: #1a1a2e;
+    --dt-color-bg-3: #16213e;
+    
+    /* ========== Text Colors ========== */
+    --dt-color-text-1: #eaeaea;
+    --dt-color-text-2: #b0b0b0;
+    --dt-color-text-3: #6c757d;
+    
+    /* ========== Semantic Colors ========== */
+    --dt-color-success: #20c997;
+    --dt-color-warning: #fbbf24;
+    --dt-color-danger: #f87171;
+    --dt-color-info: #38bdf8;
+    
+    /* ========== Border Colors ========== */
+    --dt-color-border: #2d2d4a;
+    --dt-color-border-focus: #4cc9f0;
+    
+    /* ========== Shadows ========== */
+    --dt-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.2);
+    --dt-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --dt-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --dt-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+    --dt-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* ========== Theme Mapping ========== */
+/* Maps theme variables to component variables for backward compatibility */
+
+:root {
+    --color-bg-primary: var(--dt-color-bg-1);
+    --color-bg-secondary: var(--dt-color-bg-2);
+    --color-bg-tertiary: var(--dt-color-bg-3);
+    --color-text-primary: var(--dt-color-text-1);
+    --color-text-secondary: var(--dt-color-text-2);
+    --color-text-muted: var(--dt-color-text-3);
+    --color-border: var(--dt-color-border);
+    --color-border-focus: var(--dt-color-border-focus);
+    --color-accent: var(--dt-color-primary);
+    --color-accent-hover: var(--dt-color-primary-hover);
+    --color-accent-light: var(--dt-color-primary-light);
+    --color-success: var(--dt-color-success);
+    --color-warning: var(--dt-color-warning);
+    --color-danger: var(--dt-color-danger);
+    
+    --font-family: var(--dt-font-family);
+    --font-size-base: var(--dt-font-size-base);
+    --line-height-base: var(--dt-line-height-base);
+    
+    --spacing-xs: var(--dt-spacing-xs);
+    --spacing-sm: var(--dt-spacing-sm);
+    --spacing-md: var(--dt-spacing-md);
+    --spacing-lg: var(--dt-spacing-lg);
+    --spacing-xl: var(--dt-spacing-xl);
+    --spacing-2xl: var(--dt-spacing-2xl);
+    
+    --border-radius: var(--dt-border-radius);
+    --border-radius-lg: var(--dt-border-radius-lg);
+    --shadow-sm: var(--dt-shadow-sm);
+    --shadow-md: var(--dt-shadow-md);
+    --shadow-lg: var(--dt-shadow-lg);
+    
+    --transition-fast: var(--dt-transition-fast);
+    --transition-normal: var(--dt-transition-normal);
+    --transition-slow: var(--dt-transition-slow);
+    
+    --header-height: var(--dt-header-height);
+}

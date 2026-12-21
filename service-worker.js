@@ -13,8 +13,8 @@
 
 // Cache configuration
 const CACHE_CONFIG = {
-    name: 'developer-toolbox-v20',
-    version: '1.0.35'
+    name: 'developer-toolbox-v21',
+    version: '1.0.36'
 };
 
 // Files to precache on first install
@@ -22,7 +22,15 @@ const PRECACHE_URLS = [
     './',
     './index.html',
     './manifest.webmanifest',
-    './css/main.css',
+    './css/themes.css',
+    './css/core.css',
+    './css/layout.css',
+    './css/components.css',
+    './css/dashboard.css',
+    './css/tool-view.css',
+    './css/formatters.css',
+    './css/timestamp.css',
+    './css/csv.css',
     './js/app.js',
     './js/router.js',
     './js/tool-registry.js',

@@ -21,19 +21,19 @@ function initCsvViewer() {
     
     // Create CSV viewer UI
     const csvDiv = document.createElement('div');
-    csvDiv.className = 'csv-viewer';
+    csvDiv.className = 'dtc-csv-viewer';
     csvDiv.innerHTML = `
-        <div class="converter-tabs">
-            <button class="tab-btn active" data-tab="input">Input</button>
+        <div class="dtc-converter-tabs">
+            <button class="dtc-tab-btn active" data-tab="input">Input</button>
             <button class="tab-btn" data-tab="table">Table</button>
         </div>
         
-        <div class="converter-content">
+        <div class="dtc-converter-content">
             <!-- Input Tab -->
-            <div class="tab-pane active" id="csv-input-pane">
+            <div class="dtc-tab-pane active" id="csv-input-pane">
                 <!-- Options Row (on top) -->
-                <div class="options-row">
-                    <div class="option-group">
+                <div class="dtc-options-row">
+                    <div class="dtc-option-group">
                         <label for="csv-delimiter">Delimiter:</label>
                         <select id="csv-delimiter">
                             <option value="auto" selected>Auto-detect</option>
@@ -44,11 +44,11 @@ function initCsvViewer() {
                             <option value="custom">Custom...</option>
                         </select>
                     </div>
-                    <div class="option-group" id="csv-custom-delimiter-group" style="display: none;">
+                    <div class="dtc-option-group" id="csv-custom-delimiter-group" style="display: none;">
                         <label for="csv-custom-delimiter">Custom:</label>
                         <input type="text" id="csv-custom-delimiter" placeholder="e.g. // or ||" maxlength="10" style="width: 80px;">
                     </div>
-                    <div class="option-group">
+                    <div class="dtc-option-group">
                         <label for="csv-header">Header:</label>
                         <select id="csv-header">
                             <option value="auto" selected>Auto-detect</option>
@@ -56,36 +56,36 @@ function initCsvViewer() {
                             <option value="none">No header</option>
                         </select>
                     </div>
-                    <button id="csv-parse-btn" class="btn-primary">Parse & View</button>
-                    <button id="csv-example-btn" class="btn-secondary">Example</button>
-                    <button id="csv-clear-btn" class="btn-secondary">Clear</button>
+                    <button id="csv-parse-btn" class="dts-btn-primary">Parse & View</button>
+                    <button id="csv-example-btn" class="dts-btn-secondary">Example</button>
+                    <button id="csv-clear-btn" class="dts-btn-secondary">Clear</button>
                 </div>
                 
                 <!-- Input area (fills remaining space) -->
-                <div class="input-group flex-grow">
+                <div class="dtc-input-group flex-grow">
                     <label for="csv-input-area">CSV Data:</label>
                     <textarea id="csv-input-area" placeholder="Paste your CSV data here...&#10;Example:&#10;Name,Age,City&#10;John,30,NYC&#10;Jane,25,LA" wrap="off"></textarea>
                 </div>
                 
-                <div id="csv-parse-result" class="result-panel" style="display: none;">
-                    <div class="result-content" id="csv-parse-result-content"></div>
+                <div id="csv-parse-result" class="dtc-result-panel" style="display: none;">
+                    <div class="dtc-result-content" id="csv-parse-result-content"></div>
                 </div>
                 
-                <div id="csv-parse-error" class="error-message" style="display: none;"></div>
+                <div id="csv-parse-error" class="dtc-error-message" style="display: none;"></div>
             </div>
             
             <!-- Table Tab -->
-            <div class="tab-pane" id="csv-table-pane">
+            <div class="dtc-tab-pane" id="csv-table-pane">
                 <!-- Search and Filters -->
-                <div class="csv-controls">
-                    <div class="search-box">
+                <div class="dtc-csv-controls">
+                    <div class="dtc-search-box">
                         ${Icons.get('csvSearch')}
                         <input type="text" id="csv-search" placeholder="Search all columns..." autocomplete="off">
                     </div>
                     
-                    <div class="csv-actions">
-                        <button id="csv-clear-filters-btn" class="btn-secondary" style="display: none;">Clear Filters</button>
-                        <div class="option-group">
+                    <div class="dtc-csv-actions">
+                        <button id="csv-clear-filters-btn" class="dts-btn-secondary" style="display: none;">Clear Filters</button>
+                        <div class="dtc-option-group">
                             <label for="csv-page-size">Rows per page:</label>
                             <select id="csv-page-size">
                                 <option value="25">25</option>
@@ -94,37 +94,37 @@ function initCsvViewer() {
                                 <option value="250">250</option>
                             </select>
                         </div>
-                        <button id="csv-export-btn" class="btn-primary" disabled>
-                            <span class="btn-text">Export CSV</span>
-                            <span class="btn-loading" style="display: none;">⏳ Exporting...</span>
+                        <button id="csv-export-btn" class="dts-btn-primary" disabled>
+                            <span class="dts-btn-text">Export CSV</span>
+                            <span class="dts-btn-loading" style="display: none;">⏳ Exporting...</span>
                         </button>
                     </div>
                 </div>
                 
                 <!-- Column Filters -->
-                <div id="csv-column-filters" class="column-filters" style="display: none;"></div>
+                <div id="csv-column-filters" class="dtc-column-filters" style="display: none;"></div>
                 
                 <!-- Table -->
-                <div class="csv-table-container">
-                    <table id="csv-table" class="data-table">
+                <div class="dtc-table-container">
+                    <table id="csv-table" class="dtc-data-table">
                         <thead id="csv-table-head"></thead>
                         <tbody id="csv-table-body"></tbody>
                     </table>
                 </div>
                 
                 <!-- Pagination -->
-                <div class="csv-pagination">
-                    <button id="csv-first-page" class="btn-secondary" disabled>First</button>
-                    <button id="csv-prev-page" class="btn-secondary" disabled>Previous</button>
-                    <span id="csv-page-info" class="page-info">Page 0 of 0</span>
-                    <button id="csv-next-page" class="btn-secondary" disabled>Next</button>
-                    <button id="csv-last-page" class="btn-secondary" disabled>Last</button>
+                <div class="dtc-pagination">
+                    <button id="csv-first-page" class="dts-btn-secondary" disabled>First</button>
+                    <button id="csv-prev-page" class="dts-btn-secondary" disabled>Previous</button>
+                    <span id="csv-page-info" class="dtc-page-info">Page 0 of 0</span>
+                    <button id="csv-next-page" class="dts-btn-secondary" disabled>Next</button>
+                    <button id="csv-last-page" class="dts-btn-secondary" disabled>Last</button>
                 </div>
                 
                 <!-- Row Info -->
-                <div id="csv-row-info" class="row-info">Showing 0 of 0 rows</div>
+                <div id="csv-row-info" class="dtc-row-info">Showing 0 of 0 rows</div>
                 
-                <div id="csv-table-error" class="error-message" style="display: none;"></div>
+                <div id="csv-table-error" class="dtc-error-message" style="display: none;"></div>
             </div>
         </div>
     `;
@@ -142,8 +142,8 @@ function initCsvViewer() {
     let globalSearch = '';
     
     // Tab switching
-    const tabBtns = csvDiv.querySelectorAll('.tab-btn');
-    const tabPanes = csvDiv.querySelectorAll('.tab-pane');
+    const tabBtns = csvDiv.querySelectorAll('.dtc-tab-btn');
+    const tabPanes = csvDiv.querySelectorAll('.dtc-tab-pane');
     
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -205,12 +205,12 @@ function initCsvViewer() {
             
             const stats = result.stats;
             csvParseResultContent.innerHTML = `
-                <div class="result-row"><span class="label">Delimiter:</span> <span class="value">${stats.delimiter === '\t' ? 'Tab' : stats.delimiter || 'Auto'}</span></div>
-                <div class="result-row"><span class="label">Delimiter Confidence:</span> <span class="value">${stats.delimiterConfidence}</span></div>
-                <div class="result-row"><span class="label">Header Confidence:</span> <span class="value">${stats.headerConfidence}</span></div>
-                <div class="result-row"><span class="label">Total Rows:</span> <span class="value">${result.stats.totalRows.toLocaleString()}</span></div>
-                <div class="result-row"><span class="label">Columns:</span> <span class="value">${result.stats.columnCount}</span></div>
-                ${result.error ? `<div class="result-row"><span class="label">Warning:</span> <span class="value" style="color: var(--color-warning);">${result.error}</span></div>` : ''}
+                <div class="dtc-result-row"><span class="dtc-label">Delimiter:</span> <span class="dtc-value">${stats.delimiter === '\t' ? 'Tab' : stats.delimiter || 'Auto'}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Delimiter Confidence:</span> <span class="dtc-value">${stats.delimiterConfidence}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Header Confidence:</span> <span class="dtc-value">${stats.headerConfidence}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Total Rows:</span> <span class="dtc-value">${result.stats.totalRows.toLocaleString()}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Columns:</span> <span class="dtc-value">${result.stats.columnCount}</span></div>
+                ${result.error ? `<div class="dtc-result-row"><span class="dtc-label">Warning:</span> <span class="dtc-value" style="color: var(--color-warning);">${result.error}</span></div>` : ''}
             `;
             
             // Enable export button
@@ -309,25 +309,25 @@ function initCsvViewer() {
             <tr>
                 ${headers.map((header, idx) => `
                     <th data-column="${idx}" class="${sortConfig.column === idx ? 'sorted ' + sortConfig.direction : ''}">
-                        <div class="th-content">
+                        <div class="dtc-th-content">
                             ${header}
-                            <button class="sort-btn" data-col="${idx}" aria-label="Sort by ${header}">
+                            <button class="dtc-sort-btn" data-col="${idx}" aria-label="Sort by ${header}">
                                 ${sortConfig.column === idx ? (sortConfig.direction === 'asc' ? '↑' : '↓') : '⇅'}
                             </button>
                         </div>
                     </th>
                 `).join('')}
             </tr>
-            <tr class="filter-row">
+            <tr class="dtc-filter-row">
                 ${headers.map((header, idx) => `
                     <td>
-                        <select class="filter-select" data-col="${idx}" aria-label="Filter ${header}">
+                        <select class="dtc-filter-select" data-col="${idx}" aria-label="Filter ${header}">
                             <option value="">All</option>
                             <option value="contains">Contains</option>
                             <option value="startswith">Starts with</option>
                             <option value="exact">Exact</option>
                         </select>
-                        <input type="text" class="filter-input" data-col="${idx}" placeholder="Filter..." aria-label="Filter value for ${header}">
+                        <input type="text" class="dtc-filter-input" data-col="${idx}" placeholder="Filter..." aria-label="Filter value for ${header}">
                     </td>
                 `).join('')}
             </tr>

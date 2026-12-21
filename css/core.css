@@ -1,0 +1,66 @@
+/* Developer Toolbox - Core Styles
+ * Reset, Base Styles, Accessibility
+ * 
+ * Note: Load themes.css BEFORE this file
+ */
+
+/* Reset and base styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--dt-font-size-base);
+    line-height: var(--dt-line-height-base);
+}
+
+body {
+    font-family: var(--dt-font-family);
+    background-color: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    transition: background-color var(--dt-transition-normal), color var(--dt-transition-normal);
+}
+
+/* App container */
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Accessibility */
+:focus-visible {
+    outline: 2px solid var(--dt-color-primary);
+    outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.dts-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--dt-color-primary);
+    color: white;
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
+    z-index: var(--dt-z-index-tooltip);
+    transition: top var(--dt-transition-fast);
+}
+
+.dts-skip-link:focus {
+    top: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -12,19 +12,19 @@ const FormatterBase = (() => {
      */
     function getTemplate(prefix, hasMode, modeOptions, hasUppercase) {
         return `
-        <div class="${prefix}-formatter">
-            <div class="tool-controls">
+        <div class="dtf-${prefix}-formatter">
+            <div class="dtf-tool-controls">
                 ${hasMode ? `
-                <div class="control-group">
+                <div class="dtf-control-group">
                     <label for="${prefix}-mode">Mode:</label>
                     <select id="${prefix}-mode">${modeOptions}</select>
-                    <button id="${prefix}-info" class="btn-secondary" title="Mode Information" style="margin-left:8px;">
+                    <button id="${prefix}-info" class="dts-btn-secondary" title="Mode Information" style="margin-left:8px;">
                         ${Icons.get('info')}
                         Info
                     </button>
                 </div>
                 ` : ''}
-                <div class="control-group">
+                <div class="dtf-control-group">
                     <label for="${prefix}-indent">Indent:</label>
                     <select id="${prefix}-indent">
                         <option value="2">2 spaces</option>
@@ -32,7 +32,7 @@ const FormatterBase = (() => {
                     </select>
                 </div>
                 ${hasUppercase ? `
-                <div class="control-group">
+                <div class="dtf-control-group">
                     <label for="${prefix}-uppercase">Keywords:</label>
                     <select id="${prefix}-uppercase">
                         <option value="upper">UPPER</option>
@@ -41,64 +41,64 @@ const FormatterBase = (() => {
                     </select>
                 </div>
                 ` : ''}
-                <button id="${prefix}-example" class="btn-secondary" title="Load Example">
+                <button id="${prefix}-example" class="dts-btn-secondary" title="Load Example">
                     ${Icons.get('example')}
                     Example
                 </button>
-                <button id="${prefix}-format" class="btn-primary" title="Format (Ctrl+Enter)">
+                <button id="${prefix}-format" class="dts-btn-primary" title="Format (Ctrl+Enter)">
                     ${Icons.get('format')}
                     Format
                 </button>
-                <button id="${prefix}-undo" class="btn-secondary" title="Undo (Ctrl+Z)" disabled>
+                <button id="${prefix}-undo" class="dts-btn-secondary" title="Undo (Ctrl+Z)" disabled>
                     ${Icons.get('undo')}
                     Undo
                 </button>
-                <button id="${prefix}-copy" class="btn-secondary" title="Copy to clipboard">
+                <button id="${prefix}-copy" class="dts-btn-secondary" title="Copy to clipboard">
                     ${Icons.get('copy')}
                     Copy
                 </button>
-                <button id="${prefix}-clear" class="btn-secondary" title="Clear all">
+                <button id="${prefix}-clear" class="dts-btn-secondary" title="Clear all">
                     ${Icons.get('clear')}
                     Clear
                 </button>
             </div>
             
-            <div class="editor-panel">
-                <div class="panel-header">
+            <div class="dtf-editor-panel">
+                <div class="dtf-panel-header">
                     <label id="${prefix}-editor-label">Input</label>
-                    <span class="panel-info" id="${prefix}-editor-info">${prefix === 'json' ? 'Paste JSON or log text' : prefix === 'xml' ? 'Paste XML or log text' : 'Paste code to format'}</span>
+                    <span class="dtf-panel-info" id="${prefix}-editor-info">${prefix === 'json' ? 'Paste JSON or log text' : prefix === 'xml' ? 'Paste XML or log text' : 'Paste code to format'}</span>
                 </div>
                 <textarea 
                     id="${prefix}-editor-textarea" 
-                    class="editor-input" 
+                    class="dtf-editor-input" 
                     placeholder="Paste your ${prefix.toUpperCase()} here..." 
                     spellcheck="false"
                 ></textarea>
             </div>
             
-            <div id="${prefix}-loading" class="loading-overlay" style="display:none;">
-                <div class="spinner"></div>
+            <div id="${prefix}-loading" class="dts-loading-overlay" style="display:none;">
+                <div class="dts-spinner"></div>
                 <p>Processing...</p>
-                <button id="${prefix}-cancel" class="btn-secondary">Cancel</button>
+                <button id="${prefix}-cancel" class="dts-btn-secondary">Cancel</button>
             </div>
             
             ${hasMode ? `
-            <div id="${prefix}-info-modal" class="modal" style="display:none;">
-                <div class="modal-backdrop"></div>
-                <div class="modal-dialog">
-                    <div class="modal-header">
-                        <h3 class="modal-title">Mode Information</h3>
-                        <button class="modal-close" id="${prefix}-info-close" title="Close">
+            <div id="${prefix}-info-modal" class="dts-modal" style="display:none;">
+                <div class="dts-modal-backdrop"></div>
+                <div class="dts-modal-dialog">
+                    <div class="dts-modal-header">
+                        <h3 class="dts-modal-title">Mode Information</h3>
+                        <button class="dts-modal-close" id="${prefix}-info-close" title="Close">
                             ${Icons.get('close')}
                         </button>
                     </div>
-                    <div class="modal-body">
-                        <div class="modal-content">
+                    <div class="dts-modal-body">
+                        <div class="dts-modal-content">
                             <p></p>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button id="${prefix}-info-ok" class="btn-primary">Got it!</button>
+                    <div class="dts-modal-footer">
+                        <button id="${prefix}-info-ok" class="dts-btn-primary">Got it!</button>
                     </div>
                 </div>
             </div>
@@ -128,7 +128,7 @@ const FormatterBase = (() => {
         if (!container) return;
         
         // Update header with tool name
-        const headerTitle = document.querySelector('.header-title span');
+        const headerTitle = document.querySelector('.dts-header-title span');
         if (headerTitle) {
             headerTitle.textContent = formatterName;
         }
@@ -165,8 +165,8 @@ const FormatterBase = (() => {
         function switchToOutput() {
             isOutputMode = true;
             editorLabel.textContent = 'Output';
-            editor.classList.remove('editor-input');
-            editor.classList.add('editor-output');
+            editor.classList.remove('dtf-editor-input');
+            editor.classList.add('dtf-editor-output');
             undoBtn.disabled = false;
         }
         
@@ -174,8 +174,8 @@ const FormatterBase = (() => {
         function switchToInput() {
             isOutputMode = false;
             editorLabel.textContent = 'Input';
-            editor.classList.remove('editor-output');
-            editor.classList.add('editor-input');
+            editor.classList.remove('dtf-editor-output');
+            editor.classList.add('dtf-editor-input');
             undoBtn.disabled = true;
         }
         
