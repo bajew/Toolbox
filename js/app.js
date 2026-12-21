@@ -860,11 +860,7 @@ function initCsvViewer() {
         <div class="converter-content">
             <!-- Input Tab -->
             <div class="tab-pane active" id="csv-input-pane">
-                <div class="input-group">
-                    <label for="csv-input-area">CSV Data:</label>
-                    <textarea id="csv-input-area" placeholder="Paste your CSV data here...&#10;Example:&#10;Name,Age,City&#10;John,30,NYC&#10;Jane,25,LA" wrap="off"></textarea>
-                </div>
-                
+                <!-- Options Row (on top) -->
                 <div class="options-row">
                     <div class="option-group">
                         <label for="csv-delimiter">Delimiter:</label>
@@ -887,6 +883,12 @@ function initCsvViewer() {
                     <button id="csv-parse-btn" class="btn-primary">Parse & View</button>
                     <button id="csv-example-btn" class="btn-secondary">Example</button>
                     <button id="csv-clear-btn" class="btn-secondary">Clear</button>
+                </div>
+                
+                <!-- Input area (fills remaining space) -->
+                <div class="input-group flex-grow">
+                    <label for="csv-input-area">CSV Data:</label>
+                    <textarea id="csv-input-area" placeholder="Paste your CSV data here...&#10;Example:&#10;Name,Age,City&#10;John,30,NYC&#10;Jane,25,LA" wrap="off"></textarea>
                 </div>
                 
                 <div id="csv-parse-result" class="result-panel" style="display: none;">

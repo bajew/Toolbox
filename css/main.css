@@ -992,7 +992,38 @@ footer {
     display: none;
 }
 
+/* CSV Input Tab - make textarea fill remaining space */
+#csv-input-pane {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    flex: 1;
+}
+
+#csv-input-pane .options-row {
+    flex-shrink: 0;
+}
+
+#csv-input-pane .input-group.flex-grow {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#csv-input-area {
+    flex: 1;
+    min-height: 200px;
+}
+
 .tab-pane.active {
+    display: flex;
+}
+
+/* Override for non-CSV tabs */
+#timestamp-input-pane.active,
+#timestamp-table-pane.active,
+#csv-table-pane.active {
     display: block;
 }
 
