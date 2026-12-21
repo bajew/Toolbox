@@ -259,7 +259,7 @@ function initJsonFormatter() {
             
             const result = await processJson(inputText, mode, options);
             
-            if (aborted()) {
+            if (cancelToken && cancelToken.aborted) {
                 return; // Cancelled
             }
             
