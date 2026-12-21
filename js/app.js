@@ -1385,11 +1385,6 @@ function initCsvViewer() {
         a.click();
         URL.revokeObjectURL(url);
     }
-    
-    // Cleanup
-    return () => {
-        // Cleanup any timeouts or intervals
-    };
 }
 
 /**
