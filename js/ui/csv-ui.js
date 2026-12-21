@@ -307,16 +307,15 @@ function initCsvViewer() {
         const thead = document.getElementById('csv-table-head');
         thead.innerHTML = `
             <tr>
-                ${headers.map((header, idx) => `
-                    <th data-column="${idx}" class="${sortConfig.column === idx ? 'sorted ' + sortConfig.direction : ''}">
-                        <div class="dtc-th-content">
-                            ${header}
-                            <button class="dtc-sort-btn" data-col="${idx}" aria-label="Sort by ${header}">
-                                ${sortConfig.column === idx ? (sortConfig.direction === 'asc' ? '↑' : '↓') : '⇅'}
-                            </button>
-                        </div>
-                    </th>
-                `).join('')}
+                ${headers.map((header, idx) => {
+                    const isSorted = sortConfig.column === idx;
+                    const sortIcon = isSorted ? (sortConfig.direction === 'asc' ? '↑' : '↓') : '⇅';
+                    const sortClass = isSorted ? `sorted ${sortConfig.direction}` : '';
+                    return `
+                    <th data-column="${idx}" class="${sortClass}" data-sort-col="${idx}">
+                        <span class="dtc-th-text">${header}<span class="dtc-sort-icon">${sortIcon}</span></span>
+                    </th>`;
+                }).join('')}
             </tr>
             <tr class="dtc-filter-row">
                 ${headers.map((header, idx) => `
@@ -377,11 +376,13 @@ function initCsvViewer() {
     
     // Setup table event listeners (dynamic elements only - sort buttons and filters)
     function setupTableEvents() {
-        // Sort buttons
-        document.querySelectorAll('.dtc-sort-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const col = parseInt(btn.dataset.col);
+        // Sort headers (click on th)
+        document.querySelectorAll('.dtc-data-table th[data-sort-col]').forEach(th => {
+            th.addEventListener('click', (e) => {
+                // Don't trigger if clicking on filter inputs
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+                
+                const col = parseInt(th.dataset.sortCol);
                 
                 if (sortConfig.column === col) {
                     sortConfig.direction = sortConfig.direction === 'asc' ? 'desc' : 'asc';

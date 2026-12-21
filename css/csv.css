@@ -144,29 +144,22 @@
     content: ' ↓';
 }
 
-.dtc-th-content {
-    display: flex;
-    align-items: center;
-    gap: var(--dt-spacing-xs);
-    flex-shrink: 0;
+.dtc-th-text {
+    display: inline;
     white-space: nowrap;
+    cursor: pointer;
 }
 
-.dtc-sort-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
+.dtc-sort-icon {
+    display: inline;
+    margin-left: 4px;
     color: var(--dt-color-text-2);
     font-size: 0.9em;
-    padding: 0;
     opacity: 0.6;
     transition: opacity var(--dt-transition-fast);
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
 }
 
-.dtc-sort-btn:hover {
+.dtc-data-table th:hover .dtc-sort-icon {
     opacity: 1;
 }
 
