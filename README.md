@@ -26,11 +26,19 @@ A modular collection of developer utilities hosted as a **static GitHub Pages PW
 
 ### GitHub Pages (Recommended)
 
-1. **Enable GitHub Pages**:
-   - Go to repository settings → Pages
-   - Source: Deploy from branch
-   - Branch: `main` / Root
-   - Click Save
+**Method 1: Via Settings (Simplest)**
+
+1. Go to repository settings → Pages
+2. Source: Deploy from branch
+3. Branch: `main`, Folder: `/ (root)`
+4. Click Save
+
+**Method 2: Via GitHub Actions (Automated)**
+
+1. The workflow file `.github/workflows/pages.yml` is already configured
+2. Push to `main` branch
+3. GitHub Actions will automatically deploy
+4. Check "Actions" tab for deployment status
 
 2. **Access the App**:
    - Visit `https://yourusername.github.io/Toolbox/`
