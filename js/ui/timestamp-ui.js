@@ -287,10 +287,15 @@ function initTimestampConverter() {
         const seconds = Math.floor(now.getTime() / 1000);
         const milliseconds = now.getTime();
         
-        document.getElementById('current-seconds').textContent = seconds;
-        document.getElementById('current-milliseconds').textContent = milliseconds;
-        document.getElementById('current-local').textContent = now.toLocaleString();
-        document.getElementById('current-utc').textContent = now.toUTCString();
+        const currentSeconds = document.getElementById('current-seconds');
+        const currentMilliseconds = document.getElementById('current-milliseconds');
+        const currentLocal = document.getElementById('current-local');
+        const currentUtc = document.getElementById('current-utc');
+        
+        if (currentSeconds) currentSeconds.textContent = seconds.toLocaleString();
+        if (currentMilliseconds) currentMilliseconds.textContent = milliseconds.toLocaleString();
+        if (currentLocal) currentLocal.textContent = now.toLocaleString();
+        if (currentUtc) currentUtc.textContent = now.toUTCString();
     }
     
     updateCurrentTime();
