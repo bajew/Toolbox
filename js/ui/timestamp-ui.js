@@ -198,10 +198,14 @@ function initTimestampConverter() {
     // Timestamp to Date
     tsConvertBtn.addEventListener('click', () => {
         const input = tsInput.value.trim();
+        
+        // Always hide previous error and result first
+        tsError.style.display = 'none';
+        tsResult.style.display = 'none';
+        
         if (!input) {
             tsError.textContent = 'Please enter a timestamp';
             tsError.style.display = 'block';
-            tsResult.style.display = 'none';
             return;
         }
         
@@ -211,9 +215,7 @@ function initTimestampConverter() {
         if (!result.success) {
             tsError.textContent = result.error;
             tsError.style.display = 'block';
-            tsResult.style.display = 'none';
         } else {
-            tsError.style.display = 'none';
             tsResult.style.display = 'block';
             const r = result.results;
             tsResultContent.innerHTML = `
@@ -241,10 +243,14 @@ function initTimestampConverter() {
     // Date to Timestamp
     dateConvertBtn.addEventListener('click', () => {
         const input = dateInput.value.trim();
+        
+        // Always hide previous error and result first
+        dateError.style.display = 'none';
+        dateResult.style.display = 'none';
+        
         if (!input) {
             dateError.textContent = 'Please enter a date';
             dateError.style.display = 'block';
-            dateResult.style.display = 'none';
             return;
         }
         
@@ -255,9 +261,7 @@ function initTimestampConverter() {
         if (!result.success) {
             dateError.textContent = result.error;
             dateError.style.display = 'block';
-            dateResult.style.display = 'none';
         } else {
-            dateError.style.display = 'none';
             dateResult.style.display = 'block';
             const r = result.results;
             const unitLabel = unit === 'seconds' ? 'seconds' : 'milliseconds';
