@@ -1363,3 +1363,18 @@ footer {
     text-align: center;
     margin-top: var(--spacing-sm);
 }
+
+/* Button Loading State */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    position: relative;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

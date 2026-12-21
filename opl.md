@@ -13,6 +13,7 @@ Track of items that need to be addressed during development.
 
 ## Pending Tasks
 - [ ] Fix Favicon / PWA Icons
+- [ ] Timestamp Converter: Clipboard Icon is not a Proper SVG Icon but something else.
 
 ## Notes
 

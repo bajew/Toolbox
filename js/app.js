@@ -908,6 +908,7 @@ function initCsvViewer() {
                     </div>
                     
                     <div class="csv-actions">
+                        <button id="csv-clear-filters-btn" class="btn-secondary" style="display: none;">Clear Filters</button>
                         <div class="option-group">
                             <label for="csv-page-size">Rows per page:</label>
                             <select id="csv-page-size">
@@ -917,8 +918,10 @@ function initCsvViewer() {
                                 <option value="250">250</option>
                             </select>
                         </div>
-                        <button id="csv-export-btn" class="btn-secondary" disabled>Export CSV</button>
-                        <button id="csv-clear-filters-btn" class="btn-secondary" style="display: none;">Clear Filters</button>
+                        <button id="csv-export-btn" class="btn-primary" disabled>
+                            <span class="btn-text">Export CSV</span>
+                            <span class="btn-loading" style="display: none;">⏳ Exporting...</span>
+                        </button>
                     </div>
                 </div>
                 
@@ -1243,8 +1246,20 @@ Charlie Wilson,32,Phoenix,charlie@example.com,false`;
         });
         
         // Export
-        document.getElementById('csv-export-btn').addEventListener('click', () => {
+        document.getElementById('csv-export-btn').addEventListener('click', async () => {
             if (!parsedData) return;
+            
+            const exportBtn = document.getElementById('csv-export-btn');
+            const btnText = exportBtn.querySelector('.btn-text');
+            const btnLoading = exportBtn.querySelector('.btn-loading');
+            
+            // Show loading state
+            exportBtn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline';
+            
+            // Use setTimeout to allow UI to update and simulate async processing
+            await new Promise(resolve => setTimeout(resolve, 100));
             
             const { headers, dataRows } = parsedData;
             const delimiter = csvDelimiter.value === 'auto' ? ',' : csvDelimiter.value;
@@ -1254,6 +1269,11 @@ Charlie Wilson,32,Phoenix,charlie@example.com,false`;
             const csvText = CsvViewer.exportToCSV(exportRows, headers, delimiter, true);
             
             downloadFile('export.csv', csvText);
+            
+            // Reset button state
+            exportBtn.disabled = false;
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
         });
     }
     
