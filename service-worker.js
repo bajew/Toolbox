@@ -13,8 +13,8 @@
 
 // Cache configuration
 const CACHE_CONFIG = {
-    name: 'developer-toolbox-v33',
-    version: '1.0.48'
+    name: 'developer-toolbox-v34',
+    version: '1.0.49'
 };
 
 // Files to precache on first install

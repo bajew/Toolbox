@@ -10,6 +10,8 @@
     gap: var(--dt-spacing-md);
     flex: 1;
     min-height: 0;
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
 }
 
 /* CSV Input Area */
@@ -95,13 +97,14 @@
 /* CSV Table Container */
 .dtc-csv-table-container {
     overflow-x: auto;
+    overflow-y: auto;
     border: 1px solid var(--dt-color-border);
     border-radius: var(--dt-border-radius);
     background: var(--dt-color-bg-1);
-    max-height: 500px;
-    overflow-y: auto;
-    flex: 1;
-    min-height: 0;
+    height: calc(100vh - 280px);
+    min-height: 400px;
+    max-height: calc(100vh - 280px);
+    flex-shrink: 0;
 }
 
 .dtc-data-table {
