@@ -993,7 +993,7 @@ footer {
 }
 
 /* CSV Input Tab - make textarea fill remaining space */
-#csv-input-pane {
+#csv-input-pane.active {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
@@ -1011,7 +1011,7 @@ footer {
     min-height: 0;
 }
 
-#csv-input-area {
+#csv-input-pane.active #csv-input-area {
     flex: 1;
     min-height: 200px;
 }
