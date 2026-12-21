@@ -317,9 +317,8 @@ const SqlFormatter = (() => {
                 
                 // SELECT starts the column list - increase indent for columns
                 if (keyword === 'SELECT') {
-                    // Don't indent if SELECT is at the start of the file
-                    const isAtStart = lines.length === 0 || (lines.length === 1 && lines[0].trim() === '');
-                    if (!isAtStart) {
+                    // Only flush line if we're not at the very start
+                    if (lines.length > 0 && lines[lines.length - 1].trim() !== '') {
                         flushLine();
                     }
                     indentLevel++;
@@ -343,10 +342,24 @@ const SqlFormatter = (() => {
                     continue;
                 }
                 
-                // JOIN and ON stay at base level
+                // JOIN types (INNER, LEFT, RIGHT, OUTER, FULL, CROSS) stay on same line as JOIN
+                if (['INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS', 'NATURAL'].includes(keyword)) {
+                    addToken(token);
+                    continue;
+                }
+                
+                // JOIN stays at base level, but don't break if previous token was a JOIN type
                 if (keyword === 'JOIN') {
-                    flushLine();
-                    indentLevel = Math.max(0, indentLevel - 1);
+                    // Check if previous token was a JOIN type keyword
+                    const prevToken = tokens[i - 1];
+                    const prevKeyword = prevToken && prevToken.type === 'keyword' ? prevToken.value.toUpperCase() : '';
+                    const isJoinType = ['INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS', 'NATURAL'].includes(prevKeyword);
+                    
+                    // Only flush line if previous token wasn't a JOIN type
+                    if (!isJoinType) {
+                        flushLine();
+                        indentLevel = Math.max(0, indentLevel - 1);
+                    }
                     addToken(token);
                     continue;
                 }
@@ -418,12 +431,6 @@ const SqlFormatter = (() => {
                 // AND, OR start new lines at current level
                 if (['AND', 'OR'].includes(keyword)) {
                     flushLine();
-                    addToken(token);
-                    continue;
-                }
-                
-                // JOIN types (INNER, LEFT, RIGHT, etc.) stay on same line
-                if (['INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS'].includes(keyword)) {
                     addToken(token);
                     continue;
                 }
