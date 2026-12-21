@@ -9,7 +9,27 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    overflow: hidden;
+    max-height: 100%;
+}
+
+/* Converter Content */
+.dtc-converter-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Tab Panes */
+.dtc-tab-pane {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.dtc-tab-pane.active {
+    display: flex;
 }
 
 /* CSV Input Area */
@@ -223,11 +243,8 @@
 }
 
 /* Input Pane Flex Layout */
-.dtc-csv-input-pane.active {
-    display: flex;
-    flex-direction: column;
+.dtc-csv-input-pane {
     gap: var(--dt-spacing-md);
-    flex: 1;
 }
 
 .dtc-csv-input-pane .dtc-options-row {
@@ -241,7 +258,7 @@
     min-height: 0;
 }
 
-.dtc-csv-input-pane.active .dtc-csv-input-area {
+.dtc-csv-input-pane .dtc-csv-input-area {
     flex: 1;
     min-height: 200px;
 }
