@@ -359,9 +359,17 @@ main {
 }
 
 .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
     color: var(--color-accent);
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
     text-decoration: none;
-    transition: color var(--transition-fast);
+    transition: all var(--transition-fast);
 }
 
 .breadcrumb-item:hover {
