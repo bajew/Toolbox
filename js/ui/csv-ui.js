@@ -105,24 +105,23 @@ function initCsvViewer() {
                 <div id="csv-column-filters" class="dtc-column-filters" style="display: none;"></div>
                 
                 <!-- Table -->
-                <div class="dtc-table-container">
+                <div class="dtc-csv-table-container">
                     <table id="csv-table" class="dtc-data-table">
                         <thead id="csv-table-head"></thead>
                         <tbody id="csv-table-body"></tbody>
                     </table>
+                    <!-- Pagination -->
+                    <div class="dtc-csv-pagination">
+                        <button id="csv-first-page" class="dts-btn-secondary" disabled>First</button>
+                        <button id="csv-prev-page" class="dts-btn-secondary" disabled>Previous</button>
+                        <span id="csv-page-info" class="dtc-page-info">Page 0 of 0</span>
+                        <button id="csv-next-page" class="dts-btn-secondary" disabled>Next</button>
+                        <button id="csv-last-page" class="dts-btn-secondary" disabled>Last</button>
+                    </div>
+                    
+                    <!-- Row Info -->
+                    <div id="csv-row-info" class="dtc-row-info">Showing 0 of 0 rows</div>
                 </div>
-                
-                <!-- Pagination -->
-                <div class="dtc-pagination">
-                    <button id="csv-first-page" class="dts-btn-secondary" disabled>First</button>
-                    <button id="csv-prev-page" class="dts-btn-secondary" disabled>Previous</button>
-                    <span id="csv-page-info" class="dtc-page-info">Page 0 of 0</span>
-                    <button id="csv-next-page" class="dts-btn-secondary" disabled>Next</button>
-                    <button id="csv-last-page" class="dts-btn-secondary" disabled>Last</button>
-                </div>
-                
-                <!-- Row Info -->
-                <div id="csv-row-info" class="dtc-row-info">Showing 0 of 0 rows</div>
                 
                 <div id="csv-table-error" class="dtc-error-message" style="display: none;"></div>
             </div>

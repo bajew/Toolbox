@@ -101,16 +101,19 @@
     border: 1px solid var(--dt-color-border);
     border-radius: var(--dt-border-radius);
     background: var(--dt-color-bg-1);
-    height: calc(100vh - 280px);
+    flex: 1;
     min-height: 400px;
-    max-height: calc(100vh - 280px);
-    flex-shrink: 0;
+    max-height: 600px;
+    display: flex;
+    flex-direction: column;
 }
 
 .dtc-data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.9em;
+    flex: 1;
+    min-width: max-content;
 }
 
 .dtc-data-table thead {
@@ -212,7 +215,9 @@
     justify-content: center;
     align-items: center;
     gap: var(--dt-spacing-sm);
-    margin-top: var(--dt-spacing-md);
+    padding: var(--dt-spacing-sm);
+    background: var(--dt-color-bg-2);
+    border-top: 1px solid var(--dt-color-border);
     flex-shrink: 0;
 }
 
@@ -227,7 +232,7 @@
     color: var(--dt-color-text-2);
     font-size: 0.9em;
     text-align: center;
-    margin-top: var(--dt-spacing-sm);
+    padding: var(--dt-spacing-xs) var(--dt-spacing-sm);
     flex-shrink: 0;
 }
 
