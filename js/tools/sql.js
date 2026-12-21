@@ -467,7 +467,7 @@ const SqlFormatter = (() => {
         if (!input || !input.trim()) {
             return {
                 success: false,
-                result: '',
+                output: '',
                 error: 'Empty input'
             };
         }
@@ -479,7 +479,7 @@ const SqlFormatter = (() => {
             if (tokens.length === 0) {
                 return {
                     success: false,
-                    result: '',
+                    output: '',
                     error: 'No tokens found'
                 };
             }
@@ -489,14 +489,14 @@ const SqlFormatter = (() => {
             
             return {
                 success: true,
-                result: formatted,
+                output: formatted,
                 tokenCount: tokens.length
             };
             
         } catch (error) {
             return {
                 success: false,
-                result: input, // Return original on error
+                output: input, // Return original on error
                 error: error.message
             };
         }
