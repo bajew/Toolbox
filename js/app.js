@@ -800,11 +800,365 @@ WARN Error: <Error code="404" message="Not found"/>`;
 }
 
 /**
+ * Initialize SQL Formatter component
+ */
+function initSqlFormatter() {
+    const container = document.getElementById('tool-container');
+    if (!container) return;
+    
+    // Update header with tool name
+    const headerTitle = document.querySelector('.header-title span');
+    if (headerTitle) {
+        headerTitle.textContent = 'SQL Formatter';
+    }
+    
+    container.innerHTML = `
+        <div class="sql-formatter">
+            <div class="tool-controls">
+                <div class="control-group">
+                    <label for="sql-indent">Indent:</label>
+                    <select id="sql-indent">
+                        <option value="2">2 spaces</option>
+                        <option value="4" selected>4 spaces</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="sql-uppercase">Keywords:</label>
+                    <select id="sql-uppercase">
+                        <option value="upper" selected>Uppercase</option>
+                        <option value="preserve">Preserve</option>
+                    </select>
+                </div>
+                <button id="sql-example" class="btn-secondary" title="Load Example">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    Example
+                </button>
+                <button id="sql-format" class="btn-primary" title="Format SQL (Ctrl+Enter)">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    Format
+                </button>
+                <button id="sql-undo" class="btn-secondary" title="Undo (Ctrl+Z)" disabled>
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                    Undo
+                </button>
+                <button id="sql-copy" class="btn-secondary" title="Copy to clipboard">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    Copy
+                </button>
+                <button id="sql-clear" class="btn-secondary" title="Clear all">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    Clear
+                </button>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <label id="sql-editor-label">Input</label>
+                    <span class="panel-info" id="sql-editor-info">Paste SQL query</span>
+                </div>
+                <textarea 
+                    id="sql-editor-textarea" 
+                    class="editor-input" 
+                    placeholder="Paste your SQL query here..." 
+                    spellcheck="false"
+                ></textarea>
+            </div>
+            
+            <!-- Loading Spinner Overlay -->
+            <div id="sql-loading" class="loading-overlay" style="display:none;">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+                <button id="sql-cancel" class="btn-secondary">Cancel</button>
+            </div>
+            
+            <!-- Mode Info Modal -->
+            <div id="sql-info-modal" class="modal" style="display:none;">
+                <div class="modal-backdrop"></div>
+                <div class="modal-dialog">
+                    <div class="modal-header">
+                        <h3>SQL Formatter Information</h3>
+                        <button class="modal-close" id="sql-info-close" title="Close">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Best-Effort Formatting</span></h4>
+                            <p>This formatter uses a tokenizer-based approach to format SQL queries. It recognizes common SQL keywords, identifiers, strings, comments, and operators.</p>
+                        </div>
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">T-SQL Focus</span></h4>
+                            <p>Optimized for T-SQL (SQL Server) syntax, including bracketed identifiers [<code>column</code>], string literals (<code>'value'</code>), and T-SQL specific keywords like <code>GO</code>, <code>WITH</code>, <code>RECURSIVE</code>.</p>
+                        </div>
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Features</span></h4>
+                            <ul>
+                                <li>Proper keyword formatting and line breaks</li>
+                                <li>Support for strings, comments (-- and /* */), and identifiers</li>
+                                <li>Preserves string content and comments verbatim</li>
+                                <li>Configurable indentation (2 or 4 spaces)</li>
+                                <li>Optional keyword uppercasing</li>
+                            </ul>
+                        </div>
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Limitations</span></h4>
+                            <p>This is a best-effort formatter, not a full SQL parser. Complex dialects or non-standard syntax may not format perfectly. The formatter does not validate SQL syntax or execute queries.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="sql-info-ok" class="btn-primary">Got it!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Get elements
+    const indentSelect = document.getElementById('sql-indent');
+    const uppercaseSelect = document.getElementById('sql-uppercase');
+    const formatBtn = document.getElementById('sql-format');
+    const undoBtn = document.getElementById('sql-undo');
+    const copyBtn = document.getElementById('sql-copy');
+    const clearBtn = document.getElementById('sql-clear');
+    const exampleBtn = document.getElementById('sql-example');
+    const infoBtn = document.getElementById('sql-info');
+    const cancelBtn = document.getElementById('sql-cancel');
+    const editor = document.getElementById('sql-editor-textarea');
+    const editorLabel = document.getElementById('sql-editor-label');
+    const editorInfo = document.getElementById('sql-editor-info');
+    const loadingOverlay = document.getElementById('sql-loading');
+    const infoModal = document.getElementById('sql-info-modal');
+    
+    // State
+    let originalText = '';
+    let isOutputMode = false;
+    let isProcessing = false;
+    let cancelToken = null;
+    
+    // Example SQL query
+    const exampleSql = `-- Sample T-SQL query with CTE
+WITH EmployeeCTE AS (
+    SELECT 
+        EmployeeID,
+        FirstName,
+        LastName,
+        DepartmentID,
+        Salary
+    FROM Employees
+    WHERE IsActive = 1
+)
+SELECT 
+    e.FirstName + ' ' + e.LastName AS FullName,
+    d.DepartmentName,
+    e.Salary,
+    CASE 
+        WHEN e.Salary > 50000 THEN 'High'
+        WHEN e.Salary > 30000 THEN 'Medium'
+        ELSE 'Low'
+    END AS SalaryLevel
+FROM EmployeeCTE e
+INNER JOIN Departments d ON e.DepartmentID = d.DepartmentID
+WHERE e.Salary > 25000
+ORDER BY e.Salary DESC;
+
+-- Another query
+SELECT TOP 10 * FROM Orders WHERE OrderDate > '2024-01-01';`;
+    
+    // Show/Hide loading overlay
+    function showLoading(show) {
+        loadingOverlay.style.display = show ? 'flex' : 'none';
+        editor.disabled = show;
+        formatBtn.disabled = show;
+    }
+    
+    // Switch to output mode
+    function switchToOutput() {
+        isOutputMode = true;
+        editorLabel.textContent = 'Output';
+        editor.classList.remove('editor-input');
+        editor.classList.add('editor-output');
+        editor.readOnly = true;
+        undoBtn.disabled = false;
+    }
+    
+    // Switch back to input mode
+    function switchToInput() {
+        isOutputMode = false;
+        editorLabel.textContent = 'Input';
+        editor.classList.remove('editor-output');
+        editor.classList.add('editor-input');
+        editor.readOnly = false;
+        undoBtn.disabled = true;
+        editor.focus();
+    }
+    
+    // Background processing with cancellation
+    function processInBackground(inputText, options) {
+        return new Promise((resolve, reject) => {
+            cancelToken = {};
+            const aborted = () => cancelToken.aborted;
+            
+            const timeoutId = setTimeout(() => {
+                if (!aborted()) {
+                    const result = SqlFormatter.process(inputText, options);
+                    resolve(result);
+                }
+            }, 100);
+            
+            cancelToken.cancel = () => {
+                clearTimeout(timeoutId);
+                cancelToken.aborted = true;
+                reject(new Error('Processing cancelled'));
+            };
+        });
+    }
+    
+    // Process SQL
+    async function processSql(inputText, options) {
+        const LARGE_FILE_THRESHOLD = 100 * 1024; // 100KB
+        
+        if (inputText.length > LARGE_FILE_THRESHOLD) {
+            return await processInBackground(inputText, options);
+        }
+        
+        return SqlFormatter.process(inputText, options);
+    }
+    
+    // Format function
+    async function doFormat() {
+        const inputText = editor.value;
+        if (!inputText.trim()) {
+            editorInfo.textContent = 'No input';
+            return;
+        }
+        
+        isProcessing = true;
+        showLoading(true);
+        
+        try {
+            const indentSize = parseInt(indentSelect.value);
+            const uppercaseKeywords = uppercaseSelect.value === 'upper';
+            const options = { indentSize, uppercaseKeywords };
+            
+            const result = await processSql(inputText, options);
+            
+            if (cancelToken && cancelToken.aborted) {
+                return;
+            }
+            
+            originalText = inputText;
+            
+            if (result.success) {
+                editor.value = result.result;
+                editorInfo.textContent = `${result.tokenCount || 0} tokens formatted`;
+                switchToOutput();
+            } else {
+                editor.value = result.result || inputText;
+                editorInfo.textContent = 'Formatted (with issues)';
+                switchToOutput();
+            }
+        } catch (error) {
+            if (error.message !== 'Processing cancelled') {
+                console.error('Format error:', error);
+                editorInfo.textContent = 'Error during processing';
+            }
+        } finally {
+            isProcessing = false;
+            showLoading(false);
+            cancelToken = null;
+        }
+    }
+    
+    // Undo function
+    function doUndo() {
+        if (originalText) {
+            editor.value = originalText;
+            editorInfo.textContent = `${originalText.length} characters`;
+            switchToInput();
+        }
+    }
+    
+    // Copy function
+    async function doCopy() {
+        const text = editor.value;
+        if (!text) return;
+        
+        try {
+            await navigator.clipboard.writeText(text);
+            const originalText = editorInfo.textContent;
+            editorInfo.textContent = 'Copied to clipboard!';
+            setTimeout(() => {
+                editorInfo.textContent = originalText;
+            }, 2000);
+        } catch (err) {
+            console.error('Copy failed:', err);
+        }
+    }
+    
+    // Clear function
+    function doClear() {
+        editor.value = '';
+        editorInfo.textContent = 'Paste SQL query';
+        switchToInput();
+        editor.focus();
+    }
+    
+    // Load example
+    function loadExample() {
+        editor.value = exampleSql;
+        editorInfo.textContent = `${exampleSql.length} characters`;
+        switchToInput();
+        editor.focus();
+    }
+    
+    // Show info modal
+    function showInfo() {
+        infoModal.style.display = 'flex';
+    }
+    
+    // Hide info modal
+    function hideInfo() {
+        infoModal.style.display = 'none';
+    }
+    
+    // Event listeners
+    formatBtn.addEventListener('click', doFormat);
+    undoBtn.addEventListener('click', doUndo);
+    copyBtn.addEventListener('click', doCopy);
+    clearBtn.addEventListener('click', doClear);
+    exampleBtn.addEventListener('click', loadExample);
+    infoBtn.addEventListener('click', showInfo);
+    cancelBtn.addEventListener('click', () => {
+        if (cancelToken) cancelToken.cancel();
+    });
+    
+    // Modal close handlers
+    document.getElementById('sql-info-close').addEventListener('click', hideInfo);
+    document.getElementById('sql-info-ok').addEventListener('click', hideInfo);
+    infoModal.querySelector('.modal-backdrop').addEventListener('click', hideInfo);
+    
+    // Keyboard shortcuts
+    editor.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            if (!isOutputMode) doFormat();
+        } else if (e.ctrlKey && e.key === 'z') {
+            e.preventDefault();
+            if (isOutputMode) doUndo();
+        }
+    });
+    
+    // Auto-focus editor
+    editor.focus();
+}
+
+/**
  * Tool component registry
  */
 const TOOL_COMPONENTS = {
     'json-formatter': initJsonFormatter,
-    'xml-formatter': initXmlFormatter
+    'xml-formatter': initXmlFormatter,
+    'sql-formatter': initSqlFormatter
 };
 
 /**

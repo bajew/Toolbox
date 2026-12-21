@@ -12,6 +12,7 @@ Track of items that need to be addressed during development.
 
 ## Pending Tasks
 - [ ] CONVERTERS Icon is shit. Use Arroys toright toleft on top of each other  
+- [ ] Fix Favicon / PWA Icons
 
 ## Notes
 

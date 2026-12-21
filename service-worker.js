@@ -13,8 +13,8 @@
 
 // Cache configuration
 const CACHE_CONFIG = {
-    name: 'developer-toolbox-v9',
-    version: '1.0.8'
+    name: 'developer-toolbox-v10',
+    version: '1.0.9'
 };
 
 // Files to precache on first install
@@ -28,6 +28,7 @@ const PRECACHE_URLS = [
     './js/tool-registry.js',
     './js/tools/json.js',
     './js/tools/xml.js',
+    './js/tools/sql.js',
     './icons/icon-192.png',
     './icons/icon-512.png'
 ];
