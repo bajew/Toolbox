@@ -351,6 +351,26 @@ function initCsvViewer() {
         // Update row info
         document.getElementById('csv-row-info').textContent = `Showing ${pagination.displayedRows} of ${pagination.totalRows.toLocaleString()} rows${globalSearch || Object.values(columnFilters).some(f => f.active) ? ' (filtered)' : ''}`;
         
+        // Restore filter values from state
+        document.querySelectorAll('.filter-select').forEach(select => {
+            const col = parseInt(select.dataset.col);
+            if (columnFilters[col] && columnFilters[col].operator) {
+                select.value = columnFilters[col].operator;
+            }
+        });
+        
+        document.querySelectorAll('.filter-input').forEach(input => {
+            const col = parseInt(input.dataset.col);
+            if (columnFilters[col]) {
+                input.value = columnFilters[col].value || '';
+            }
+        });
+        
+        // Restore global search value
+        if (searchInput) {
+            searchInput.value = globalSearch || '';
+        }
+        
         // Setup event listeners for dynamic elements only
         setupTableEvents();
     }
@@ -413,14 +433,16 @@ function initCsvViewer() {
                     clearTimeout(filterTimeouts[col]);
                 }
                 
-                // Debounce the filter update
+                // Debounce the filter update (500ms to allow typing)
                 filterTimeouts[col] = setTimeout(() => {
-                    if (columnFilters[col]) {
-                        columnFilters[col].value = value;
+                    if (!columnFilters[col]) {
+                        columnFilters[col] = { active: true, operator: null, value: '' };
                     }
+                    columnFilters[col].value = value;
+                    columnFilters[col].active = true;
                     currentPage = 0;
                     renderTable();
-                }, 200);
+                }, 500);
             });
         });
     }
@@ -469,7 +491,7 @@ function initCsvViewer() {
             globalSearch = e.target.value;
             currentPage = 0;
             renderTable();
-        }, 200);
+        }, 500);
     });
     
     // Clear filters
