@@ -85,11 +85,45 @@ function handleSearch(e) {
 }
 
 /**
+ * Register Service Worker for PWA functionality
+ */
+function registerServiceWorker() {
+    if ('serviceWorker' in navigator) {
+        console.log('Service Worker supported');
+        
+        navigator.serviceWorker.register('./service-worker.js')
+            .then(function(registration) {
+                console.log('[SW] Registration successful:', registration.scope);
+                
+                // Check for updates periodically
+                registration.addEventListener('updatefound', function() {
+                    console.log('[SW] Update found, installing new version');
+                });
+            })
+            .catch(function(error) {
+                console.error('[SW] Registration failed:', error);
+            });
+        
+        // Check for updates on visibility change
+        document.addEventListener('visibilitychange', function() {
+            if ('serviceWorker' in navigator && document.visibilityState === 'visible') {
+                navigator.serviceWorker.ready.then(function(registration) {
+                    registration.update();
+                });
+            }
+        });
+    } else {
+        console.log('Service Worker not supported');
+    }
+}
+
+/**
  * Application initialization
  */
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Developer Toolbox initialized');
     
+    registerServiceWorker();
     initTheme();
     initNavigation();
     Router.initRouter();

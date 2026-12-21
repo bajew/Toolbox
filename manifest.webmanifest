@@ -1,0 +1,49 @@
+{
+  "name": "Developer Toolbox",
+  "short_name": "DevTools",
+  "description": "A collection of developer utilities including JSON/XML/SQL formatters, CSV viewer, and timestamp converter",
+  "start_url": "./index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["developer tools", "utilities", "productivity"],
+  "shortcuts": [
+    {
+      "name": "JSON Formatter",
+      "short_name": "JSON",
+      "description": "Format and extract JSON",
+      "url": "./index.html#tool/json-formatter",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "XML Formatter",
+      "short_name": "XML",
+      "description": "Format and extract XML",
+      "url": "./index.html#tool/xml-formatter",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "CSV Viewer",
+      "short_name": "CSV",
+      "description": "View and filter CSV files",
+      "url": "./index.html#tool/csv-viewer",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
