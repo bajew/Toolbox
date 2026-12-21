@@ -449,10 +449,362 @@ function initJsonFormatter() {
 }
 
 /**
+ * Initialize XML Formatter tool with one-panel UI and background worker
+ */
+function initXmlFormatter() {
+    if (typeof XmlFormatter === 'undefined') return;
+    
+    const container = document.getElementById('tool-container');
+    if (!container) return;
+    
+    // Update header with tool name
+    const headerTitle = document.querySelector('.header-title span');
+    if (headerTitle) {
+        headerTitle.textContent = 'XML Formatter';
+    }
+    
+    container.innerHTML = `
+        <div class="xml-formatter">
+            <div class="tool-controls">
+                <div class="control-group">
+                    <label for="xml-mode">Mode:</label>
+                    <select id="xml-mode">
+                        <option value="extract">Extract</option>
+                        <option value="format_in_place" selected>Format In Place</option>
+                    </select>
+                    <button id="xml-info" class="btn-secondary" title="Mode Information" style="margin-left:8px;">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                        Info
+                    </button>
+                </div>
+                <div class="control-group">
+                    <label for="xml-indent">Indent:</label>
+                    <select id="xml-indent">
+                        <option value="2">2 spaces</option>
+                        <option value="4" selected>4 spaces</option>
+                    </select>
+                </div>
+                <button id="xml-example" class="btn-secondary" title="Load Example">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    Example
+                </button>
+                <button id="xml-format" class="btn-primary" title="Format XML (Ctrl+Enter)">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    Format
+                </button>
+                <button id="xml-undo" class="btn-secondary" title="Undo (Ctrl+Z)" disabled>
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                    Undo
+                </button>
+                <button id="xml-copy" class="btn-secondary" title="Copy to clipboard">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    Copy
+                </button>
+                <button id="xml-clear" class="btn-secondary" title="Clear all">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    Clear
+                </button>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <label id="xml-editor-label">Input</label>
+                    <span class="panel-info" id="xml-editor-info">Paste XML or log text</span>
+                </div>
+                <textarea 
+                    id="xml-editor-textarea" 
+                    class="editor-input" 
+                    placeholder="Paste your XML or log text here..." 
+                    spellcheck="false"
+                ></textarea>
+            </div>
+            
+            <div id="xml-loading" class="loading-overlay" style="display:none;">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+                <button id="xml-cancel" class="btn-secondary">Cancel</button>
+            </div>
+            
+            <!-- Mode Info Modal -->
+            <div id="xml-info-modal" class="modal" style="display:none;">
+                <div class="modal-backdrop"></div>
+                <div class="modal-dialog">
+                    <div class="modal-header">
+                        <h3>Mode Information</h3>
+                        <button class="modal-close" id="xml-info-close" title="Close">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Extract</span></h4>
+                            <p>Finds and extracts all XML fragments from log text, outputting only the XML elements. Use this mode when you have log files with embedded XML and want to isolate just the XML data.</p>
+                        </div>
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Format In Place</span> <span class="badge-default">Default</span></h4>
+                            <p>Formats XML within log text while preserving surrounding content. The log structure remains intact, but XML fragments are pretty-printed with proper indentation. Best for reading logs with embedded XML.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="xml-info-ok" class="btn-primary">Got it!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Get elements
+    const modeSelect = document.getElementById('xml-mode');
+    const indentSelect = document.getElementById('xml-indent');
+    const formatBtn = document.getElementById('xml-format');
+    const undoBtn = document.getElementById('xml-undo');
+    const copyBtn = document.getElementById('xml-copy');
+    const clearBtn = document.getElementById('xml-clear');
+    const cancelBtn = document.getElementById('xml-cancel');
+    const editor = document.getElementById('xml-editor-textarea');
+    const editorLabel = document.getElementById('xml-editor-label');
+    const editorInfo = document.getElementById('xml-editor-info');
+    const loadingOverlay = document.getElementById('xml-loading');
+    
+    // State
+    let originalText = '';
+    let isOutputMode = false;
+    let isProcessing = false;
+    let cancelToken = null;
+    
+    // Show/Hide loading overlay
+    function showLoading(show) {
+        loadingOverlay.style.display = show ? 'flex' : 'none';
+        editor.disabled = show;
+        formatBtn.disabled = show;
+    }
+    
+    // Switch to output mode
+    function switchToOutput() {
+        isOutputMode = true;
+        editorLabel.textContent = 'Output';
+        editor.classList.remove('editor-input');
+        editor.classList.add('editor-output');
+        editor.readOnly = true;
+        undoBtn.disabled = false;
+    }
+    
+    // Switch back to input mode
+    function switchToInput() {
+        isOutputMode = false;
+        editorLabel.textContent = 'Input';
+        editor.classList.remove('editor-output');
+        editor.classList.add('editor-input');
+        editor.readOnly = false;
+        undoBtn.disabled = true;
+        editor.focus();
+    }
+    
+    // Background processing with cancellation
+    function processInBackground(inputText, mode, options) {
+        return new Promise((resolve, reject) => {
+            cancelToken = {};
+            const aborted = () => cancelToken.aborted;
+            
+            const timeoutId = setTimeout(() => {
+                if (!aborted()) {
+                    const result = XmlFormatter.process(inputText, mode, options);
+                    resolve(result);
+                }
+            }, 100);
+            
+            cancelToken.cancel = () => {
+                clearTimeout(timeoutId);
+                cancelToken.aborted = true;
+                reject(new Error('Processing cancelled'));
+            };
+        });
+    }
+    
+    // Process XML
+    async function processXml(inputText, mode, options) {
+        const LARGE_FILE_THRESHOLD = 100 * 1024; // 100KB
+        
+        if (inputText.length > LARGE_FILE_THRESHOLD) {
+            return await processInBackground(inputText, mode, options);
+        }
+        
+        return XmlFormatter.process(inputText, mode, options);
+    }
+    
+    // Format function
+    async function doFormat() {
+        const inputText = editor.value;
+        if (!inputText.trim()) {
+            editorInfo.textContent = 'No input';
+            return;
+        }
+        
+        isProcessing = true;
+        showLoading(true);
+        
+        try {
+            const mode = modeSelect.value;
+            const indentSize = parseInt(indentSelect.value);
+            const options = { indentSize: indentSize };
+            
+            const result = await processXml(inputText, mode, options);
+            
+            if (cancelToken && cancelToken.aborted) {
+                return;
+            }
+            
+            originalText = inputText;
+            
+            if (result.mode === 'extract') {
+                if (result.results && result.results.length > 0) {
+                    editor.value = result.results.map(r => r.xml).join('\n\n');
+                    editorInfo.textContent = `${result.count} fragment(s) found`;
+                } else {
+                    editor.value = 'No valid XML found';
+                    editorInfo.textContent = 'No XML detected';
+                }
+            } else {
+                editor.value = result.result || '';
+                editorInfo.textContent = mode === 'format_in_place' ? 'Formatted in place' : 'Formatted';
+            }
+            
+            switchToOutput();
+        } catch (error) {
+            if (error.message !== 'Processing cancelled') {
+                console.error('Format error:', error);
+                editorInfo.textContent = 'Error during processing';
+            }
+        } finally {
+            isProcessing = false;
+            showLoading(false);
+            cancelToken = null;
+        }
+    }
+    
+    // Undo function
+    function doUndo() {
+        if (originalText) {
+            editor.value = originalText;
+            editorInfo.textContent = `${originalText.length} characters`;
+            switchToInput();
+        }
+    }
+    
+    // Copy function
+    async function doCopy() {
+        try {
+            await navigator.clipboard.writeText(editor.value);
+            const originalText = editorInfo.textContent;
+            editorInfo.textContent = 'Copied to clipboard!';
+            setTimeout(() => {
+                editorInfo.textContent = originalText;
+            }, 2000);
+        } catch (err) {
+            console.error('Copy failed:', err);
+            editorInfo.textContent = 'Copy failed';
+        }
+    }
+    
+    // Clear function
+    function doClear() {
+        editor.value = '';
+        originalText = '';
+        editorInfo.textContent = 'Paste XML or log text';
+        switchToInput();
+    }
+    
+    // Cancel function
+    function doCancel() {
+        if (cancelToken && cancelToken.cancel) {
+            cancelToken.cancel();
+        }
+    }
+    
+    // Example data - fits all modes
+    const EXAMPLE_XML = `INFO Application started
+DEBUG Response: <Response><Status>OK</Status><Items><Item id="1" name="First"/><Item id="2" name="Second"/></Items></Response>
+INFO Processing complete
+DEBUG Nested: <Data><User><Name>John</Name><Age>30</Age></User><Settings><Theme>dark</Theme><Lang>en</Lang></Settings></Data>
+WARN Error: <Error code="404" message="Not found"/>`;
+    
+    // Load example function
+    function doLoadExample() {
+        editor.value = EXAMPLE_XML;
+        originalText = EXAMPLE_XML;
+        editorInfo.textContent = 'Example loaded - ready to format';
+        switchToInput();
+        editor.focus();
+    }
+    
+    // Event listeners
+    const exampleBtn = document.getElementById('xml-example');
+    if (exampleBtn) {
+        exampleBtn.addEventListener('click', doLoadExample);
+    }
+    
+    // Info modal
+    const infoBtn = document.getElementById('xml-info');
+    const infoModal = document.getElementById('xml-info-modal');
+    const infoCloseBtn = document.getElementById('xml-info-close');
+    const infoBackdrop = document.querySelector('#xml-info-modal .modal-backdrop');
+    const infoOkBtn = document.getElementById('xml-info-ok');
+    
+    if (infoBtn && infoModal) {
+        infoBtn.addEventListener('click', () => {
+            infoModal.style.display = 'flex';
+        });
+        
+        const closeInfoModal = () => {
+            infoModal.style.display = 'none';
+        };
+        
+        if (infoCloseBtn) {
+            infoCloseBtn.addEventListener('click', closeInfoModal);
+        }
+        
+        if (infoOkBtn) {
+            infoOkBtn.addEventListener('click', closeInfoModal);
+        }
+        
+        if (infoBackdrop) {
+            infoBackdrop.addEventListener('click', closeInfoModal);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && infoModal.style.display === 'flex') {
+                closeInfoModal();
+            }
+        });
+    }
+    
+    formatBtn.addEventListener('click', doFormat);
+    undoBtn.addEventListener('click', doUndo);
+    copyBtn.addEventListener('click', doCopy);
+    clearBtn.addEventListener('click', doClear);
+    cancelBtn.addEventListener('click', doCancel);
+    
+    // Keyboard shortcuts
+    editor.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            if (!isOutputMode) doFormat();
+        } else if (e.ctrlKey && e.key === 'z') {
+            e.preventDefault();
+            if (isOutputMode) doUndo();
+        }
+    });
+    
+    // Auto-focus editor
+    editor.focus();
+}
+
+/**
  * Tool component registry
  */
 const TOOL_COMPONENTS = {
-    'json-formatter': initJsonFormatter
+    'json-formatter': initJsonFormatter,
+    'xml-formatter': initXmlFormatter
 };
 
 /**
