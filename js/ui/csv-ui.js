@@ -378,7 +378,7 @@ function initCsvViewer() {
     // Setup table event listeners (dynamic elements only - sort buttons and filters)
     function setupTableEvents() {
         // Sort buttons
-        document.querySelectorAll('.sort-btn').forEach(btn => {
+        document.querySelectorAll('.dtc-sort-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const col = parseInt(btn.dataset.col);
@@ -396,7 +396,7 @@ function initCsvViewer() {
         });
         
         // Filter selects
-        document.querySelectorAll('.filter-select').forEach(select => {
+        document.querySelectorAll('.dtc-filter-select').forEach(select => {
             select.addEventListener('change', (e) => {
                 const col = e.target.dataset.col;
                 const operator = e.target.value;
@@ -423,7 +423,7 @@ function initCsvViewer() {
         
         // Filter inputs (with debouncing to prevent focus loss)
         const filterTimeouts = {};
-        document.querySelectorAll('.filter-input').forEach(input => {
+        document.querySelectorAll('.dtc-filter-input').forEach(input => {
             input.addEventListener('input', (e) => {
                 const col = e.target.dataset.col;
                 const value = e.target.value;
