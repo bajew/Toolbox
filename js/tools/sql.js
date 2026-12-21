@@ -190,7 +190,7 @@ const SqlFormatter = (() => {
             }
             
             // Operators and punctuation
-            if (['(', ')', ',', ';', '*', '+', '-', '/', '=', '<', '>', '!', '%', '&', '|'].includes(input[i])) {
+            if (['(', ')', ',', ';', '*', '+', '-', '/', '=', '<', '>', '!', '%', '&', '|', '.'].includes(input[i])) {
                 const start = i;
                 // Check for multi-char operators
                 const twoChar = input.slice(i, i + 2);
@@ -315,11 +315,19 @@ const SqlFormatter = (() => {
             if (token.type === 'keyword') {
                 const keyword = token.value.toUpperCase();
                 
-                // Keywords that start new clauses
-                if (['SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'JOIN', 'ON', 
+                // Keywords that start new clauses with indentation
+                if (['SELECT', 'FROM', 'WHERE', 'JOIN', 'ON', 
                     'GROUP BY', 'HAVING', 'ORDER BY', 'INSERT', 'UPDATE', 'DELETE',
-                    'SET', 'VALUES', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END',
-                    'WITH', 'CREATE', 'ALTER', 'DROP', 'EXEC', 'GO'].includes(keyword)) {
+                    'SET', 'VALUES', 'WITH'].includes(keyword)) {
+                    flushLine();
+                    indentLevel++;
+                    addToken(token);
+                    continue;
+                }
+                
+                // Keywords that start new lines without extra indent
+                if (['AND', 'OR', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END',
+                    'CREATE', 'ALTER', 'DROP', 'EXEC', 'GO'].includes(keyword)) {
                     flushLine();
                     addToken(token);
                     continue;
