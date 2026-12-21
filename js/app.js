@@ -1245,35 +1245,43 @@ Charlie Wilson,32,Phoenix,charlie@example.com,false`;
             renderTable();
         });
         
+        // Prevent multiple exports
+        let isExporting = false;
+        
         // Export
         document.getElementById('csv-export-btn').addEventListener('click', async () => {
             if (!parsedData) return;
+            if (isExporting) return; // Prevent multiple clicks
             
+            isExporting = true;
             const exportBtn = document.getElementById('csv-export-btn');
             const btnText = exportBtn.querySelector('.btn-text');
             const btnLoading = exportBtn.querySelector('.btn-loading');
             
-            // Show loading state
-            exportBtn.disabled = true;
-            btnText.style.display = 'none';
-            btnLoading.style.display = 'inline';
-            
-            // Use setTimeout to allow UI to update and simulate async processing
-            await new Promise(resolve => setTimeout(resolve, 100));
-            
-            const { headers, dataRows } = parsedData;
-            const delimiter = csvDelimiter.value === 'auto' ? ',' : csvDelimiter.value;
-            
-            // Export filtered/sorted rows
-            const exportRows = sortedIndices.map(idx => dataRows[idx]);
-            const csvText = CsvViewer.exportToCSV(exportRows, headers, delimiter, true);
-            
-            downloadFile('export.csv', csvText);
-            
-            // Reset button state
-            exportBtn.disabled = false;
-            btnText.style.display = 'inline';
-            btnLoading.style.display = 'none';
+            try {
+                // Show loading state
+                exportBtn.disabled = true;
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline';
+                
+                // Use setTimeout to allow UI to update and simulate async processing
+                await new Promise(resolve => setTimeout(resolve, 100));
+                
+                const { headers, dataRows } = parsedData;
+                const delimiter = csvDelimiter.value === 'auto' ? ',' : csvDelimiter.value;
+                
+                // Export filtered/sorted rows
+                const exportRows = sortedIndices.map(idx => dataRows[idx]);
+                const csvText = CsvViewer.exportToCSV(exportRows, headers, delimiter, true);
+                
+                downloadFile('export.csv', csvText);
+            } finally {
+                // Always reset button state
+                exportBtn.disabled = false;
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                isExporting = false;
+            }
         });
     }
     
