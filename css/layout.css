@@ -139,7 +139,7 @@
 /* ============== Main Content ============== */
 .dts-main {
     flex: 1;
-    padding: var(--dt-spacing-md) var(--dt-spacing-xl);
+    padding: var(--dt-spacing-lg) var(--dt-spacing-2xl);
     max-width: 1800px;
     width: 100%;
     margin: 0 auto;
