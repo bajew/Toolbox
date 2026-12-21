@@ -22,10 +22,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--dt-spacing-md);
-    padding: var(--dt-spacing-md);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
     background-color: var(--dt-color-bg-2);
     border-radius: var(--dt-border-radius);
-    margin-bottom: var(--dt-spacing-md);
+    margin-bottom: 0;
+    flex-shrink: 0;
 }
 
 .dtf-control-group {
@@ -92,7 +93,8 @@
 .dtf-editor-input, 
 .dtf-editor-output {
     flex: 1;
-    min-height: 400px;
+    min-height: 0;
+    height: 100%;
     padding: var(--dt-spacing-md);
     border: 1px solid var(--dt-color-border);
     border-radius: 0 0 var(--dt-border-radius) var(--dt-border-radius);
@@ -104,6 +106,7 @@
     resize: none;
     overflow-y: auto;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .dtf-editor-input:focus, 
