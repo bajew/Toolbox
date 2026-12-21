@@ -110,6 +110,17 @@ function initJsonFormatter() {
                         <option value="format">Format</option>
                         <option value="recover">Recover</option>
                     </select>
+                    <div class="tooltip">
+                        <button id="json-info" class="btn-icon" title="Mode Information" style="margin-left:8px;">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                        </button>
+                        <div class="tooltip-text">
+                            <div><span class="tooltip-strong">Extract:</span> Finds and extracts all JSON payloads from log text, outputting only the JSON objects/arrays</div>
+                            <div><span class="tooltip-strong">Format In Place:</span> Formats JSON within log text while preserving surrounding content (default)</div>
+                            <div><span class="tooltip-strong">Format:</span> Expects pure JSON input, outputs formatted JSON only</div>
+                            <div><span class="tooltip-strong">Recover:</span> Best-effort formatting of malformed or truncated JSON</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="control-group">
                     <label for="json-indent">Indent:</label>
@@ -118,12 +129,16 @@ function initJsonFormatter() {
                         <option value="4">4 spaces</option>
                     </select>
                 </div>
+                <button id="json-example" class="btn-secondary" title="Load Example">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    Example
+                </button>
                 <button id="json-format" class="btn-primary" title="Format JSON (Ctrl+Enter)">
                     <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                     Format
                 </button>
                 <button id="json-undo" class="btn-secondary" title="Undo (Ctrl+Z)" style="display:none;">
-                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9.9l8-4.14c.9.35 1.95.54 3 .54 6.08 0 11-5 11-11H21c0 6.08-4.92 11-11 11v-5z"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
                     Undo
                 </button>
                 <button id="json-copy" class="btn-secondary" title="Copy to clipboard">
@@ -336,7 +351,29 @@ function initJsonFormatter() {
         }
     }
     
+    // Example data - fits all 4 modes
+    const EXAMPLE_JSON = `12:30:15 INFO Request received
+12:30:15 DEBUG Payload: {"id":123,"data":{"name":"Test","values":[1,2,3]},"active":true}
+12:30:16 INFO Processing started
+12:30:16 DEBUG Nested: {"outer":{"inner":{"deep":"value"}}}
+12:30:17 INFO Request completed
+12:30:17 DEBUG Result: {"status":"ok","count":42}`;
+    
+    // Load example function
+    function doLoadExample() {
+        editor.value = EXAMPLE_JSON;
+        originalText = EXAMPLE_JSON;
+        editorInfo.textContent = 'Example loaded - ready to format';
+        switchToInput();
+        editor.focus();
+    }
+    
     // Event listeners
+    const exampleBtn = document.getElementById('json-example');
+    if (exampleBtn) {
+        exampleBtn.addEventListener('click', doLoadExample);
+    }
+    
     formatBtn.addEventListener('click', doFormat);
     undoBtn.addEventListener('click', doUndo);
     copyBtn.addEventListener('click', doCopy);
