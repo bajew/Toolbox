@@ -518,7 +518,7 @@ footer {
         display: none;
     }
     
-    #theme-toggle span {
+    #theme-toggle #theme-text {
         display: none;
     }
 }
