@@ -450,43 +450,58 @@ const JsonFormatter = (() => {
     /**
      * Main process function
      * @param {string} input - Input text
-     * @param {string} mode - Processing mode
-     * @param {Object} options - Options
+     * @param {Object} options - Options including mode
+     * @param {Object} cancelToken - Cancel token
      * @returns {Object} Processing result
      */
-    function process(input, mode = MODE.EXTRACT, options = {}) {
+    function process(input, options = {}, cancelToken = null) {
+        const mode = options.mode || MODE.FORMAT_IN_PLACE;
+        
         switch (mode) {
             case MODE.EXTRACT:
                 const extracted = extractJson(input);
+                // Join all extracted JSON with newlines for display
+                const output = extracted.map(item => 
+                    typeof item === 'string' ? item : JSON.stringify(item, null, options.indent || 2)
+                ).join('\n\n');
                 return {
+                    success: true,
+                    output: output,
                     mode: mode,
-                    results: extracted,
                     count: extracted.length
                 };
 
             case MODE.FORMAT_IN_PLACE:
                 const formattedInPlace = formatInPlace(input, options);
                 return {
-                    mode: mode,
-                    result: formattedInPlace
+                    success: true,
+                    output: formattedInPlace,
+                    mode: mode
                 };
 
             case MODE.FORMAT:
                 const formatted = formatInput(input, options);
                 return {
+                    success: formatted.success,
+                    output: formatted.formatted || input,
                     mode: mode,
-                    ...formatted
+                    diagnostics: formatted.diagnostics
                 };
 
             case MODE.RECOVER:
                 const recovered = recoverJson(input, options);
                 return {
+                    success: recovered.success || true,
+                    output: recovered.formatted || input,
                     mode: mode,
-                    ...recovered
+                    diagnostics: recovered.diagnostics
                 };
 
             default:
-                return { error: 'Unknown mode' };
+                return { 
+                    success: false, 
+                    error: 'Unknown mode: ' + mode 
+                };
         }
     }
 
