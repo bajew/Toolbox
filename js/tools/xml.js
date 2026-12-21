@@ -441,7 +441,7 @@ const XmlFormatter = (() => {
         while (pos < len) {
             // Skip whitespace
             const beforeWhitespace = pos;
-            while (pos < len && /\s/.test(input[pos])) {
+            while (pos < len && /\s/.test(xml[pos])) {
                 pos++;
             }
             
