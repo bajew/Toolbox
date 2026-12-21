@@ -301,7 +301,7 @@ const FormatterBase = (() => {
             const infoModal = document.getElementById(`${prefix}-info-modal`);
             const infoClose = document.getElementById(`${prefix}-info-close`);
             const infoOk = document.getElementById(`${prefix}-info-ok`);
-            const infoContentEl = infoModal.querySelector('.modal-content p');
+            const infoContentEl = infoModal.querySelector('.dts-modal-content p');
             
             infoBtn.addEventListener('click', () => {
                 infoContentEl.innerHTML = infoContent;
@@ -314,7 +314,7 @@ const FormatterBase = (() => {
             
             infoClose.addEventListener('click', closeModal);
             infoOk.addEventListener('click', closeModal);
-            infoModal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
+            infoModal.querySelector('.dts-modal-backdrop').addEventListener('click', closeModal);
         }
     }
     
