@@ -139,11 +139,14 @@
 /* ============== Main Content ============== */
 .dts-main {
     flex: 1;
-    padding: var(--dt-spacing-lg) var(--dt-spacing-xl);
-    max-width: 1400px;
+    padding: var(--dt-spacing-md) var(--dt-spacing-xl);
+    max-width: 1800px;
     width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .dts-main-content {
@@ -151,6 +154,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-height: 0;
 }
 
 /* ============== Footer ============== */

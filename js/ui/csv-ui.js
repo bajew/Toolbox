@@ -140,6 +140,7 @@ function initCsvViewer() {
     let sortConfig = { column: null, direction: 'asc' };
     let columnFilters = {};
     let globalSearch = '';
+    let filterTimeouts = {};
     
     // Tab switching
     const tabBtns = csvDiv.querySelectorAll('.dtc-tab-btn');
@@ -422,7 +423,6 @@ function initCsvViewer() {
         });
         
         // Filter inputs (with debouncing to prevent focus loss)
-        const filterTimeouts = {};
         document.querySelectorAll('.dtc-filter-input').forEach(input => {
             input.addEventListener('input', (e) => {
                 const col = e.target.dataset.col;

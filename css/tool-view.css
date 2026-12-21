@@ -6,8 +6,8 @@
 .dts-tool-view {
     display: flex;
     flex-direction: column;
-    gap: var(--dt-spacing-lg);
     flex: 1;
+    min-height: 0;
     animation: dts-slideIn var(--dt-transition-normal) ease-out;
 }
 
