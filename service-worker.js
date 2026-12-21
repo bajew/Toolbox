@@ -2,7 +2,7 @@
  * Developer Toolbox - Service Worker
  * 
  * Handles offline caching and updates for the PWA.
- * Version: 1.0.0
+ * Version: 1.0.13
  * 
  * This service worker implements a cache-first strategy with
  * background updates (stale-while-revalidate) for optimal
@@ -13,8 +13,8 @@
 
 // Cache configuration
 const CACHE_CONFIG = {
-    name: 'developer-toolbox-v13',
-    version: '1.0.12'
+    name: 'developer-toolbox-v14',
+    version: '1.0.13'
 };
 
 // Files to precache on first install
