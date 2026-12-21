@@ -1360,7 +1360,6 @@ function initCsvViewer() {
                 isExporting = false;
             }
         });
-    }
     
     // Check if clear filters button should be shown
     function checkClearFiltersButton() {
