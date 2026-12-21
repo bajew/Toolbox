@@ -176,6 +176,8 @@ const FormatterBase = (() => {
             editorLabel.textContent = 'Input';
             editor.classList.remove('dtf-editor-output');
             editor.classList.add('dtf-editor-input');
+            editorInfo.textContent = prefix === 'json' ? 'Paste JSON or log text' : prefix === 'xml' ? 'Paste XML or log text' : 'Paste code to format';
+            editorInfo.style.color = 'var(--dt-color-text-2)';
             undoBtn.disabled = true;
         }
         
@@ -231,12 +233,12 @@ const FormatterBase = (() => {
                     switchToOutput();
                 } else {
                     editorInfo.textContent = result.error || 'Format error';
-                    editorInfo.style.color = 'var(--color-error)';
+                    editorInfo.style.color = 'var(--dt-color-danger)';
                 }
             } catch (error) {
                 console.error('Format error:', error);
                 editorInfo.textContent = 'Format error: ' + error.message;
-                editorInfo.style.color = 'var(--color-error)';
+                editorInfo.style.color = 'var(--dt-color-danger)';
             }
             
             showLoading(false);
@@ -264,16 +266,12 @@ const FormatterBase = (() => {
         
         clearBtn.addEventListener('click', () => {
             editor.value = '';
-            editorInfo.textContent = `${prefix === 'json' ? 'Paste JSON or log text' : prefix === 'xml' ? 'Paste XML or log text' : 'Paste code to format'}`;
-            editorInfo.style.color = 'var(--color-text-secondary)';
             switchToInput();
             editor.focus();
         });
         
         exampleBtn.addEventListener('click', () => {
             editor.value = example;
-            editorInfo.textContent = `${prefix === 'json' ? 'Paste JSON or log text' : prefix === 'xml' ? 'Paste XML or log text' : 'Paste code to format'}`;
-            editorInfo.style.color = 'var(--color-text-secondary)';
             switchToInput();
         });
         

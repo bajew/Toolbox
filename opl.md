@@ -14,7 +14,7 @@ Track of items that need to be addressed during development.
 ## Pending Tasks
 - [ ] Fix Favicon / PWA Icons
 - [ ] Timestamp Converter: Clipboard Icon is not a Proper SVG Icon but something else.
-
+- [ ] New Tool Idea for CSV SQL Like Projection and filtering
 ## Notes
 
 - Add new items to the top of the "Pending Tasks" section
