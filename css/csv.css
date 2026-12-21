@@ -134,14 +134,7 @@
     font-weight: 600;
     color: var(--dt-color-text-1);
     white-space: nowrap;
-}
-
-.dtc-data-table th.sorted.asc::after {
-    content: ' ↑';
-}
-
-.dtc-data-table th.sorted.desc::after {
-    content: ' ↓';
+    cursor: pointer;
 }
 
 .dtc-th-text {
