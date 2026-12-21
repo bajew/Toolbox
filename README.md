@@ -2,6 +2,10 @@
 
 A modular collection of developer utilities hosted as a **static GitHub Pages PWA**. After one successful online installation/load, every tool works **entirely offline**. All user input and files remain on the device.
 
+## 🔗 Live Demo
+
+**Visit the app**: https://bajew.github.io/Toolbox/
+
 ## 🚀 Features
 
 - **100% Client-Side** - No backend, no external dependencies, no network calls
