@@ -580,8 +580,8 @@ const XmlFormatter = (() => {
             return {
                 success: false,
                 mode: 'format_in_place',
-                result: input,
-                count: 0
+                output: input,
+                error: 'No XML found in input'
             };
         }
 
