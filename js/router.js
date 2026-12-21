@@ -11,7 +11,8 @@ const Router = (() => {
     const state = {
         currentTool: null,
         currentCategory: null,
-        history: []
+        history: [],
+        isNavigating: false  // Prevent hashchange loop
     };
 
     /**
@@ -42,24 +43,42 @@ const Router = (() => {
         const previousTool = state.currentTool;
         const previousCategory = state.currentCategory;
         
+        // Set flag to prevent hashchange loop
+        state.isNavigating = true;
+        
         if (route.type === 'home') {
             state.currentTool = null;
             state.currentCategory = null;
+            // Clear hash to show dashboard
+            if (window.location.hash !== '') {
+                window.location.hash = '';
+            }
             renderDashboard();
         } else if (route.type === 'tool') {
             const tool = TOOL_REGISTRY.getToolById(route.toolId);
             if (tool) {
                 state.currentTool = route.toolId;
                 state.currentCategory = tool.category;
+                // Update hash to reflect tool
+                if (window.location.hash !== '#tool/' + route.toolId) {
+                    window.location.hash = 'tool/' + route.toolId;
+                }
                 renderTool(tool);
             } else {
                 state.currentTool = null;
                 state.currentCategory = null;
+                if (window.location.hash !== '') {
+                    window.location.hash = '';
+                }
                 renderDashboard();
             }
         } else if (route.type === 'category') {
             state.currentTool = null;
             state.currentCategory = route.categoryId;
+            // Update hash for category
+            if (window.location.hash !== '#category/' + route.categoryId) {
+                window.location.hash = 'category/' + route.categoryId;
+            }
             renderDashboard(route.categoryId);
         }
         
@@ -75,6 +94,9 @@ const Router = (() => {
         if (state.currentTool) {
             localStorage.setItem('lastTool', state.currentTool);
         }
+        
+        // Clear flag after a short delay
+        setTimeout(() => { state.isNavigating = false; }, 10);
     }
 
     /**

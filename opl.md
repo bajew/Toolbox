@@ -11,7 +11,7 @@ Track of items that need to be addressed during development.
 - [x] **Improve SVG icons for JSON, XML, SQL, CSV formatters** - Created distinctive tool-specific icons
 
 ## Pending Tasks
-  
+- [ ] CONVERTERS Icon is shit. Use Arroys toright toleft on top of each other  
 
 ## Notes
 
