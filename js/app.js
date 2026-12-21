@@ -935,34 +935,8 @@ function initSqlFormatter() {
     let isProcessing = false;
     let cancelToken = null;
     
-    // Example SQL query
-    const exampleSql = `-- Sample T-SQL query with CTE
-WITH EmployeeCTE AS (
-    SELECT 
-        EmployeeID,
-        FirstName,
-        LastName,
-        DepartmentID,
-        Salary
-    FROM Employees
-    WHERE IsActive = 1
-)
-SELECT 
-    e.FirstName + ' ' + e.LastName AS FullName,
-    d.DepartmentName,
-    e.Salary,
-    CASE 
-        WHEN e.Salary > 50000 THEN 'High'
-        WHEN e.Salary > 30000 THEN 'Medium'
-        ELSE 'Low'
-    END AS SalaryLevel
-FROM EmployeeCTE e
-INNER JOIN Departments d ON e.DepartmentID = d.DepartmentID
-WHERE e.Salary > 25000
-ORDER BY e.Salary DESC;
-
--- Another query
-SELECT TOP 10 * FROM Orders WHERE OrderDate > '2024-01-01';`;
+    // Example SQL query (one-liner)
+    const exampleSql = `SELECT e.FirstName + ' ' + e.LastName AS FullName, d.DepartmentName, e.Salary, CASE WHEN e.Salary > 50000 THEN 'High' WHEN e.Salary > 30000 THEN 'Medium' ELSE 'Low' END AS SalaryLevel FROM Employees e INNER JOIN Departments d ON e.DepartmentID = d.DepartmentID WHERE e.Salary > 25000 ORDER BY e.Salary DESC;`;
     
     // Show/Hide loading overlay
     function showLoading(show) {
