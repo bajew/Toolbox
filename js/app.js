@@ -108,15 +108,10 @@ function initJsonFormatter() {
                         <option value="extract">Extract</option>
                         <option value="format_in_place" selected>Format In Place</option>
                     </select>
-                    <div class="tooltip">
-                        <button id="json-info" class="btn-icon" title="Mode Information" style="margin-left:8px;">
-                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-                        </button>
-                        <div class="tooltip-text">
-                            <div><span class="tooltip-strong">Extract:</span> Finds and extracts all JSON payloads from log text, outputting only the JSON objects/arrays</div>
-                            <div><span class="tooltip-strong">Format In Place:</span> Formats JSON within log text while preserving surrounding content (default)</div>
-                        </div>
-                    </div>
+                    <button id="json-info" class="btn-secondary" title="Mode Information" style="margin-left:8px;">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                        Info
+                    </button>
                 </div>
                 <div class="control-group">
                     <label for="json-indent">Indent:</label>
@@ -165,6 +160,32 @@ function initJsonFormatter() {
                 <div class="spinner"></div>
                 <p>Processing...</p>
                 <button id="json-cancel" class="btn-secondary">Cancel</button>
+            </div>
+            
+            <!-- Mode Info Modal -->
+            <div id="json-info-modal" class="modal" style="display:none;">
+                <div class="modal-backdrop"></div>
+                <div class="modal-dialog">
+                    <div class="modal-header">
+                        <h3>Mode Information</h3>
+                        <button class="modal-close" id="json-info-close" title="Close">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Extract</span></h4>
+                            <p>Finds and extracts all JSON payloads from log text, outputting only the JSON objects/arrays. Use this mode when you have log files with embedded JSON and want to isolate just the JSON data.</p>
+                        </div>
+                        <div class="mode-info-item">
+                            <h4><span class="tooltip-strong">Format In Place</span> <span class="badge-default">Default</span></h4>
+                            <p>Formats JSON within log text while preserving surrounding content. The log structure remains intact, but JSON payloads are pretty-printed with proper indentation. Best for reading logs with embedded JSON.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="json-info-ok" class="btn-primary">Got it!</button>
+                    </div>
+                </div>
             </div>
         </div>
     `;
@@ -368,6 +389,42 @@ function initJsonFormatter() {
     const exampleBtn = document.getElementById('json-example');
     if (exampleBtn) {
         exampleBtn.addEventListener('click', doLoadExample);
+    }
+    
+    // Info modal
+    const infoBtn = document.getElementById('json-info');
+    const infoModal = document.getElementById('json-info-modal');
+    const infoCloseBtn = document.getElementById('json-info-close');
+    const infoBackdrop = document.querySelector('#json-info-modal .modal-backdrop');
+    const infoOkBtn = document.getElementById('json-info-ok');
+    
+    if (infoBtn && infoModal) {
+        infoBtn.addEventListener('click', () => {
+            infoModal.style.display = 'flex';
+        });
+        
+        const closeInfoModal = () => {
+            infoModal.style.display = 'none';
+        };
+        
+        if (infoCloseBtn) {
+            infoCloseBtn.addEventListener('click', closeInfoModal);
+        }
+        
+        if (infoOkBtn) {
+            infoOkBtn.addEventListener('click', closeInfoModal);
+        }
+        
+        if (infoBackdrop) {
+            infoBackdrop.addEventListener('click', closeInfoModal);
+        }
+        
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && infoModal.style.display === 'flex') {
+                closeInfoModal();
+            }
+        });
     }
     
     formatBtn.addEventListener('click', doFormat);
