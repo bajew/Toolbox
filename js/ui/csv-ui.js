@@ -14,7 +14,7 @@ function initCsvViewer() {
     if (!container) return;
     
     // Update header
-    const headerTitle = document.querySelector('.header-title span');
+    const headerTitle = document.querySelector('.dts-header-title span');
     if (headerTitle) {
         headerTitle.textContent = 'CSV Viewer';
     }
@@ -25,7 +25,7 @@ function initCsvViewer() {
     csvDiv.innerHTML = `
         <div class="dtc-converter-tabs">
             <button class="dtc-tab-btn active" data-tab="input">Input</button>
-            <button class="tab-btn" data-tab="table">Table</button>
+            <button class="dtc-tab-btn" data-tab="table">Table</button>
         </div>
         
         <div class="dtc-converter-content">
