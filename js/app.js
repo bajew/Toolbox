@@ -1031,14 +1031,49 @@ function initCsvViewer() {
     
     csvParseBtn.addEventListener('click', doParse);
     
-    // Example button
+    // Example button - generate 100 rows x 25 columns dynamically
     document.getElementById('csv-example-btn').addEventListener('click', () => {
-        csvInputArea.value = `Name,Age,City,Email,Active
-John Doe,30,New York,john@example.com,true
-Jane Smith,25,Los Angeles,jane@example.com,true
-Bob Johnson,35,Chicago,bob@example.com,false
-Alice Brown,28,Houston,alice@example.com,true
-Charlie Wilson,32,Phoenix,charlie@example.com,false`;
+        const numRows = 100;
+        const numCols = 25;
+        const colTypes = ['string', 'number', 'boolean', 'date'];
+        
+        // Generate header
+        let header = [];
+        for (let c = 0; c < numCols; c++) {
+            header.push(`Column_${c + 1}`);
+        }
+        let csvData = header.join(',') + '\n';
+        
+        // Generate 100 rows
+        for (let r = 0; r < numRows; r++) {
+            let row = [];
+            for (let c = 0; c < numCols; c++) {
+                const type = colTypes[c % colTypes.length];
+                let value;
+                
+                switch (type) {
+                    case 'string':
+                        value = `Value_${r}_${c}`;
+                        break;
+                    case 'number':
+                        value = 1000 + (r * 17 + c * 13) % 9000;
+                        break;
+                    case 'boolean':
+                        value = (r + c) % 3 !== 0;
+                        break;
+                    case 'date':
+                        const year = 2020 + (r % 5);
+                        const month = String((r % 12) + 1).padStart(2, '0');
+                        const day = String((c % 28) + 1).padStart(2, '0');
+                        value = `${year}-${month}-${day}`;
+                        break;
+                }
+                row.push(value);
+            }
+            csvData += row.join(',') + '\n';
+        }
+        
+        csvInputArea.value = csvData;
         csvDelimiter.value = 'auto';
         csvHeader.value = 'auto';
         doParse();
