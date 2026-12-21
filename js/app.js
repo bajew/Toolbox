@@ -541,6 +541,7 @@ function initSqlFormatter() {
     });
 }
 
+/**
  * Tool component registry
  */
 const TOOL_COMPONENTS = {
