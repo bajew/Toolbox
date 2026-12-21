@@ -9,9 +9,9 @@ Track of items that need to be addressed during development.
 - [x] **One Panel UI for Formatters** - Single textarea that switches between Input/Output modes
 - [x] **Background Processing** - Loading spinner with cancel support for large files
 - [x] **Improve SVG icons for JSON, XML, SQL, CSV formatters** - Created distinctive tool-specific icons
+- [x] **Fix CONVERTERS category icon** - Replaced table icon with stacked up/down arrows
 
 ## Pending Tasks
-- [ ] CONVERTERS Icon is shit. Use Arroys toright toleft on top of each other  
 - [ ] Fix Favicon / PWA Icons
 
 ## Notes
