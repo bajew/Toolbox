@@ -563,6 +563,38 @@ window.addEventListener('tool-mounted', (e) => {
 });
 
 /**
+ * Load version from Service Worker and display it
+ */
+function loadAppVersion() {
+    const versionElement = document.getElementById('app-version');
+    if (!versionElement) return;
+    
+    // Default version if SW is not available
+    versionElement.textContent = 'v1.0.0';
+    
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready.then(function(registration) {
+            // Fetch the service worker file to get the version
+            fetch('./service-worker.js')
+                .then(response => response.text())
+                .then(text => {
+                    // Extract version from CACHE_CONFIG
+                    const versionMatch = text.match(/version:\s*['"]([^'"]+)['"]/);
+                    if (versionMatch && versionMatch[1]) {
+                        versionElement.textContent = 'v' + versionMatch[1];
+                        console.log('[App] Version loaded:', versionElement.textContent);
+                    }
+                })
+                .catch(error => {
+                    console.warn('[App] Could not load version from SW:', error);
+                });
+        }).catch(error => {
+            console.warn('[App] Service Worker not ready:', error);
+        });
+    }
+}
+
+/**
  * Register Service Worker for PWA functionality
  */
 function registerServiceWorker() {
@@ -602,6 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Developer Toolbox initialized');
     
     registerServiceWorker();
+    loadAppVersion();
     initTheme();
     initNavigation();
     Router.initRouter();
