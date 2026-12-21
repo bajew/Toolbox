@@ -1133,6 +1133,7 @@ footer {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
 }
 
 .timestamp-converter .input-group label {
