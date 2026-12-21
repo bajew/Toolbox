@@ -565,11 +565,12 @@ const XmlFormatter = (() => {
                 confidence: span.confidence
             }));
 
+            const output = results.map(r => r.xml).join('\n\n');
             return {
                 success: true,
                 mode: 'extract',
-                count: results.length,
-                results: results
+                output: output,
+                count: results.length
             };
         }
 
@@ -605,7 +606,7 @@ const XmlFormatter = (() => {
         return {
             success: true,
             mode: 'format_in_place',
-            result: output,
+            output: output,
             count: spans.length
         };
     }

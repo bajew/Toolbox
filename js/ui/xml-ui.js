@@ -20,10 +20,7 @@ function initXmlFormatter() {
         resultHandler: (result) => {
             // Result handling is done in FormatterBase
         },
-        example: `<root>
-  <item id="1"><name>First</name><value>100</value></item>
-  <item id="2"><name>Second</name><value>200</value></item>
-</root>`,
+        example: `<root><item id="1"><name>First</name><value>100</value></item><item id="2"><name>Second</name><value>200</value></item></root>`,
         infoContent: `<strong>Extract:</strong> Finds all XML elements in text<br><br>
                       <strong>Format In Place:</strong> Formats XML within surrounding text (default)`
     });
