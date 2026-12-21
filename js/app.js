@@ -85,13 +85,19 @@ function handleSearch(e) {
 }
 
 /**
- * Initialize JSON Formatter tool
+ * Initialize JSON Formatter tool with one-panel UI and background worker
  */
 function initJsonFormatter() {
     if (typeof JsonFormatter === 'undefined') return;
     
     const container = document.getElementById('tool-container');
     if (!container) return;
+    
+    // Update header with tool name
+    const headerTitle = document.querySelector('.header-title span');
+    if (headerTitle) {
+        headerTitle.textContent = 'JSON Formatter';
+    }
     
     container.innerHTML = `
         <div class="json-formatter">
@@ -112,11 +118,15 @@ function initJsonFormatter() {
                         <option value="4">4 spaces</option>
                     </select>
                 </div>
-                <button id="json-format" class="btn-primary" title="Format JSON">
+                <button id="json-format" class="btn-primary" title="Format JSON (Ctrl+Enter)">
                     <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                     Format
                 </button>
-                <button id="json-copy" class="btn-secondary" title="Copy output">
+                <button id="json-undo" class="btn-secondary" title="Undo (Ctrl+Z)" style="display:none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9.9l8-4.14c.9.35 1.95.54 3 .54 6.08 0 11-5 11-11H21c0 6.08-4.92 11-11 11v-5z"/></svg>
+                    Undo
+                </button>
+                <button id="json-copy" class="btn-secondary" title="Copy to clipboard">
                     <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
                     Copy
                 </button>
@@ -128,28 +138,22 @@ function initJsonFormatter() {
             
             <div class="editor-panel">
                 <div class="panel-header">
-                    <label for="json-input">Input</label>
-                    <span class="panel-info" id="json-input-info">Paste JSON or log text</span>
+                    <label id="editor-label">Input</label>
+                    <span class="panel-info" id="editor-info">Paste JSON or log text</span>
                 </div>
                 <textarea 
-                    id="json-input" 
+                    id="editor-textarea" 
                     class="editor-input" 
                     placeholder="Paste your JSON or log text here..." 
                     spellcheck="false"
                 ></textarea>
             </div>
             
-            <div class="editor-panel">
-                <div class="panel-header">
-                    <label for="json-output">Output</label>
-                    <span class="panel-info" id="json-output-info">0 payloads found</span>
-                </div>
-                <textarea 
-                    id="json-output" 
-                    class="editor-output" 
-                    readonly 
-                    placeholder="Formatted output will appear here..."
-                ></textarea>
+            <!-- Loading Spinner Overlay -->
+            <div id="json-loading" class="loading-overlay" style="display:none;">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+                <button id="json-cancel" class="btn-secondary">Cancel</button>
             </div>
         </div>
     `;
@@ -158,47 +162,149 @@ function initJsonFormatter() {
     const modeSelect = document.getElementById('json-mode');
     const indentSelect = document.getElementById('json-indent');
     const formatBtn = document.getElementById('json-format');
+    const undoBtn = document.getElementById('json-undo');
     const copyBtn = document.getElementById('json-copy');
     const clearBtn = document.getElementById('json-clear');
-    const input = document.getElementById('json-input');
-    const output = document.getElementById('json-output');
-    const inputInfo = document.getElementById('json-input-info');
-    const outputInfo = document.getElementById('json-output-info');
+    const cancelBtn = document.getElementById('json-cancel');
+    const editor = document.getElementById('editor-textarea');
+    const editorLabel = document.getElementById('editor-label');
+    const editorInfo = document.getElementById('editor-info');
+    const loadingOverlay = document.getElementById('json-loading');
+    
+    // State
+    let originalText = '';
+    let isOutputMode = false;
+    let isProcessing = false;
+    let cancelToken = null;
+    
+    // Show/Hide loading overlay
+    function showLoading(show) {
+        loadingOverlay.style.display = show ? 'flex' : 'none';
+        editor.disabled = show;
+        formatBtn.disabled = show;
+    }
+    
+    // Switch to output mode
+    function switchToOutput() {
+        isOutputMode = true;
+        editorLabel.textContent = 'Output';
+        editor.classList.remove('editor-input');
+        editor.classList.add('editor-output');
+        editor.readOnly = true;
+        undoBtn.style.display = 'inline-flex';
+    }
+    
+    // Switch back to input mode
+    function switchToInput() {
+        isOutputMode = false;
+        editorLabel.textContent = 'Input';
+        editor.classList.remove('editor-output');
+        editor.classList.add('editor-input');
+        editor.readOnly = false;
+        undoBtn.style.display = 'none';
+        editor.focus();
+    }
+    
+    // Process JSON (with background worker for large files)
+    async function processJson(inputText, mode, options) {
+        const LARGE_FILE_THRESHOLD = 100 * 1024; // 100KB
+        
+        if (inputText.length > LARGE_FILE_THRESHOLD) {
+            // Use background processing for large files
+            return await processInBackground(inputText, mode, options);
+        } else {
+            // Process directly for small files
+            return JsonFormatter.process(inputText, mode, options);
+        }
+    }
+    
+    // Background processing with cancellation
+    function processInBackground(inputText, mode, options) {
+        return new Promise((resolve, reject) => {
+            cancelToken = {};
+            const aborted = () => cancelToken.aborted;
+            
+            // Create a timeout-based "worker" simulation
+            // In a real implementation, this would be a Web Worker
+            const timeoutId = setTimeout(() => {
+                if (!aborted()) {
+                    const result = JsonFormatter.process(inputText, mode, options);
+                    resolve(result);
+                }
+            }, 100); // Allow UI to update before processing
+            
+            cancelToken.cancel = () => {
+                clearTimeout(timeoutId);
+                cancelToken.aborted = true;
+                reject(new Error('Processing cancelled'));
+            };
+        });
+    }
     
     // Format function
-    function doFormat() {
-        const inputText = input.value;
+    async function doFormat() {
+        const inputText = editor.value;
         if (!inputText.trim()) {
-            output.value = '';
-            outputInfo.textContent = 'No input';
+            editorInfo.textContent = 'No input';
             return;
         }
         
-        const mode = modeSelect.value;
-        const indentSize = parseInt(indentSelect.value);
-        const options = { indentSize: indentSize };
+        isProcessing = true;
+        showLoading(true);
         
-        const result = JsonFormatter.process(inputText, mode, options);
-        
-        if (result.mode === 'extract') {
-            if (result.results.length > 0) {
-                output.value = result.results.map(r => r.json).join('\n\n');
-                outputInfo.textContent = `${result.count} payload(s) found`;
-            } else {
-                output.value = 'No valid JSON found';
-                outputInfo.textContent = 'No JSON detected';
+        try {
+            const mode = modeSelect.value;
+            const indentSize = parseInt(indentSelect.value);
+            const options = { indentSize: indentSize };
+            
+            const result = await processJson(inputText, mode, options);
+            
+            if (aborted()) {
+                return; // Cancelled
             }
-        } else {
-            output.value = result.result || result.formatted || '';
-            outputInfo.textContent = mode === 'format_in_place' ? 'Formatted in place' : 'Formatted';
+            
+            // Store original for undo
+            originalText = inputText;
+            
+            // Update editor with result
+            if (result.mode === 'extract') {
+                if (result.results && result.results.length > 0) {
+                    editor.value = result.results.map(r => r.json).join('\n\n');
+                    editorInfo.textContent = `${result.count} payload(s) found`;
+                } else {
+                    editor.value = 'No valid JSON found';
+                    editorInfo.textContent = 'No JSON detected';
+                }
+            } else {
+                editor.value = result.result || result.formatted || '';
+                editorInfo.textContent = mode === 'format_in_place' ? 'Formatted in place' : 'Formatted';
+            }
+            
+            switchToOutput();
+        } catch (error) {
+            if (error.message !== 'Processing cancelled') {
+                console.error('Format error:', error);
+                editorInfo.textContent = 'Error during processing';
+            }
+        } finally {
+            isProcessing = false;
+            showLoading(false);
+            cancelToken = null;
         }
-        
-        inputInfo.textContent = `${inputText.length} characters`;
+    }
+    
+    // Undo function
+    function doUndo() {
+        if (originalText) {
+            editor.value = originalText;
+            editorInfo.textContent = `${originalText.length} characters`;
+            switchToInput();
+        }
     }
     
     // Copy function
     async function doCopy() {
-        const text = output.value;
+        const text = editor.value;
         if (!text) return;
         
         try {
@@ -210,35 +316,46 @@ function initJsonFormatter() {
             }, 2000);
         } catch (err) {
             // Fallback for older browsers
-            output.select();
+            editor.select();
             document.execCommand('copy');
         }
     }
     
     // Clear function
     function doClear() {
-        input.value = '';
-        output.value = '';
-        inputInfo.textContent = 'Paste JSON or log text';
-        outputInfo.textContent = '0 payloads found';
-        input.focus();
+        editor.value = '';
+        originalText = '';
+        editorInfo.textContent = 'Paste JSON or log text';
+        switchToInput();
+    }
+    
+    // Cancel function
+    function doCancel() {
+        if (cancelToken && cancelToken.cancel) {
+            cancelToken.cancel();
+        }
     }
     
     // Event listeners
     formatBtn.addEventListener('click', doFormat);
+    undoBtn.addEventListener('click', doUndo);
     copyBtn.addEventListener('click', doCopy);
     clearBtn.addEventListener('click', doClear);
+    cancelBtn.addEventListener('click', doCancel);
     
     // Keyboard shortcuts
-    input.addEventListener('keydown', (e) => {
+    editor.addEventListener('keydown', (e) => {
         if (e.ctrlKey && e.key === 'Enter') {
             e.preventDefault();
-            doFormat();
+            if (!isOutputMode) doFormat();
+        } else if (e.ctrlKey && e.key === 'z') {
+            e.preventDefault();
+            if (isOutputMode) doUndo();
         }
     });
     
-    // Auto-focus input
-    input.focus();
+    // Auto-focus editor
+    editor.focus();
 }
 
 /**

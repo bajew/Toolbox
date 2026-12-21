@@ -147,6 +147,12 @@ const Router = (() => {
         html += '</div>';
         container.innerHTML = html;
         document.title = 'Developer Toolbox';
+        
+        // Reset header title
+        const headerTitle = document.querySelector('.header-title span');
+        if (headerTitle) {
+            headerTitle.textContent = 'Developer Toolbox';
+        }
     }
 
     /**
@@ -163,10 +169,6 @@ const Router = (() => {
                     <span class="breadcrumb-separator">/</span>
                     <span class="breadcrumb-current">${tool.name}</span>
                 </nav>
-                <header class="tool-header">
-                    <h1>${getIconSvg(tool.icon, 'tool-icon')} ${tool.name}</h1>
-                    <p class="tool-description">${tool.description}</p>
-                </header>
                 <div id="tool-container" class="tool-container">
                     <!-- Tool component will be mounted here -->
                 </div>
@@ -174,6 +176,12 @@ const Router = (() => {
         `;
         
         document.title = `${tool.name} - Developer Toolbox`;
+        
+        // Set header title
+        const headerTitle = document.querySelector('.header-title span');
+        if (headerTitle) {
+            headerTitle.textContent = tool.name;
+        }
         
         // Dispatch custom event for tool initialization
         setTimeout(() => {

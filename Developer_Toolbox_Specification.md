@@ -9,7 +9,8 @@
 Build a modular collection of developer utilities hosted as a **static GitHub Pages PWA**. After one successful online installation/load, every tool must work **entirely offline**. All user input and files must remain on the device.
 
 **MUST:**
-- Use **HTML5, CSS3 and vanilla JavaScript (ES modules)** only. No runtime dependencies, npm packages, UI frameworks, CSS frameworks, third-party libraries, CDNs, external fonts, analytics, network APIs, backend or build step.
+- Use **HTML5, CSS3 and vanilla JavaScript** only. No runtime dependencies, npm packages, UI frameworks, CSS frameworks, third-party libraries, CDNs, external fonts, analytics, network APIs, backend or build step.
+- **Do NOT use ES modules** (`type="module"`) - use IIFE pattern for offline compatibility with `file://` protocol and Service Worker caching.
 - Publish static files directly to GitHub Pages; support project subpaths such as `/developer-tools/` and a custom domain without hard-coded origin-root asset paths.
 - Use one common, versioned Service Worker for offline precaching and safe updates.
 - Use no `JSON.parse()` for JSON formatting/extraction and no `DOMParser`/XML parser for XML formatting/extraction. Implement stateful scanners that combine extraction and formatting, without constructing a full AST/DOM.
@@ -62,9 +63,105 @@ README.md
 
 This is a suggested layout; equivalent modular structure is acceptable. Do not require Node or a test framework. Tests must run in a browser using a simple built-in test harness. Ensure test assets are also available offline if they are exposed in the application.
 
+## 3.1 Offline-First Architecture
+
+### Script Loading Strategy
+
+**CRITICAL:** All JavaScript files must be loaded **upfront** in `index.html` using regular `<script>` tags (NOT `type="module"`).
+
+**Why:**
+1. **CORS with `file://`**: ES modules (`type="module"`) have CORS restrictions when opened via `file://` protocol, preventing local testing
+2. **Service Worker caching**: Only files that are explicitly requested will be cached; dynamic loading means tools won't be pre-cached
+3. **Offline reliability**: All code must be available before Service Worker activates
+
+**Implementation:**
+```html
+<!-- Load scripts in order -->
+<script src="js/tool-registry.js"></script>
+<script src="js/router.js"></script>
+<!-- Tool scripts (all loaded upfront for offline support) -->
+<script src="js/tools/json.js"></script>
+<script src="js/tools/xml.js"></script>
+<script src="js/tools/sql.js"></script>
+<script src="js/tools/csv.js"></script>
+<script src="js/tools/timestamp.js"></script>
+<!-- Main app (loads last) -->
+<script src="js/app.js"></script>
+```
+
+### Module Pattern
+
+Use **IIFE (Immediately Invoked Function Expression)** pattern instead of ES modules:
+
+```javascript
+// ❌ WRONG - ES Module (won't work offline)
+export const MyTool = (() => { ... })();
+
+// ✅ CORRECT - IIFE pattern (works offline)
+const MyTool = (() => {
+    // private functions
+    function helper() { ... }
+    
+    // public API
+    return {
+        process: process,
+        validate: validate
+    };
+})();
+```
+
+### Service Worker Precaching
+
+All tool files MUST be listed in `PRECACHE_URLS` in `service-worker.js`:
+
+```javascript
+const PRECACHE_URLS = [
+    './',
+    './index.html',
+    './manifest.webmanifest',
+    './css/main.css',
+    './js/app.js',
+    './js/router.js',
+    './js/tool-registry.js',
+    './js/tools/json.js',      // All tools must be listed
+    './js/tools/xml.js',
+    './js/tools/sql.js',
+    './js/tools/csv.js',
+    './js/tools/timestamp.js',
+    './icons/icon-192.png',
+    './icons/icon-512.png'
+];
+```
+
+### Tool Component Initialization
+
+Tools should be initialized **on-demand** when navigated to, using a component registry:
+
+```javascript
+// In app.js
+const TOOL_COMPONENTS = {
+    'json-formatter': initJsonFormatter,
+    'xml-formatter': initXmlFormatter,
+    // ...
+};
+
+window.addEventListener('tool-mounted', (e) => {
+    const { component } = e.detail;
+    const initFn = TOOL_COMPONENTS[component];
+    if (initFn) initFn();
+});
+```
+
+This ensures:
+- All code is loaded and cached upfront
+- Tools initialize only when needed (performance)
+- No dynamic script loading (CORS-safe)
+- Full offline support after first load
+
 ## 4. Shared formatter UX and behavior
 
-- One panels: Paste or Format Button replaces Input in place. With Rewind (CTRL+Z) Option
+- **One Panel UI**: Single textarea that switches between Input and Output modes. Format button replaces input with formatted output. Undo button (Ctrl+Z) restores original input.
+- **Background Processing**: Large files (>100KB) should be processed in a Web Worker to avoid blocking the UI. Show a cancellable loading spinner during processing.
 - Modes: `Extract` (return only selected payloads found in arbitrary text), `Format In Place` (format detected JSON/XML payloads **inside the original log**, preserving all other text), `Format` (format the entire input as a best-effort fragment), and `Recover` (tolerant formatting plus diagnostics). Use one underlying scanner per format, not separate implementations for each mode.
 - `Extract` is the default. Detect **multiple payloads** in a log and show selectable results with original character offsets without showing parsing errors to the user; do not merge unrelated payloads. `Format In Place` must also support multiple payloads in one log, including multiple payloads on one line.
 - Keep original source unchanged. Parsing failures and ambiguity are silent in the UI. Internal diagnostics may carry severity and offsets for optional developer-console debugging, but are never shown in the output or as user-facing warnings.
