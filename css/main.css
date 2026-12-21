@@ -1327,6 +1327,8 @@ footer {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .sort-btn {
@@ -1338,6 +1340,9 @@ footer {
     padding: 0;
     opacity: 0.6;
     transition: opacity var(--transition-fast);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
 }
 
 .sort-btn:hover {
