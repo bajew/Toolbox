@@ -107,8 +107,6 @@ function initJsonFormatter() {
                     <select id="json-mode">
                         <option value="extract">Extract</option>
                         <option value="format_in_place" selected>Format In Place</option>
-                        <option value="format">Format</option>
-                        <option value="recover">Recover</option>
                     </select>
                     <div class="tooltip">
                         <button id="json-info" class="btn-icon" title="Mode Information" style="margin-left:8px;">
@@ -117,8 +115,6 @@ function initJsonFormatter() {
                         <div class="tooltip-text">
                             <div><span class="tooltip-strong">Extract:</span> Finds and extracts all JSON payloads from log text, outputting only the JSON objects/arrays</div>
                             <div><span class="tooltip-strong">Format In Place:</span> Formats JSON within log text while preserving surrounding content (default)</div>
-                            <div><span class="tooltip-strong">Format:</span> Expects pure JSON input, outputs formatted JSON only</div>
-                            <div><span class="tooltip-strong">Recover:</span> Best-effort formatting of malformed or truncated JSON</div>
                         </div>
                     </div>
                 </div>
