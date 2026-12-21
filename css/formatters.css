@@ -1,5 +1,7 @@
 /* Developer Toolbox - Formatter Styles
  * JSON, XML, SQL Formatters (dtf- prefix)
+ * 
+ * Note: Load themes.css BEFORE this file
  */
 
 /* Formatter containers */
@@ -9,7 +11,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
     flex: 1;
     min-height: 0;
 }
@@ -19,47 +21,47 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md);
-    background-color: var(--color-bg-secondary);
-    border-radius: var(--border-radius);
-    margin-bottom: var(--spacing-md);
+    gap: var(--dt-spacing-md);
+    padding: var(--dt-spacing-md);
+    background-color: var(--dt-color-bg-2);
+    border-radius: var(--dt-border-radius);
+    margin-bottom: var(--dt-spacing-md);
 }
 
 .dtf-control-group {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--dt-spacing-sm);
 }
 
 .dtf-control-group label {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
 }
 
 .dtf-control-group select {
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
+    border: 1px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius);
+    background-color: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
     font-size: 0.875rem;
     cursor: pointer;
-    transition: border-color var(--transition-fast);
+    transition: border-color var(--dt-transition-fast);
 }
 
 .dtf-control-group select:focus {
     outline: none;
-    border-color: var(--color-border-focus);
-    box-shadow: 0 0 0 3px var(--color-accent-light);
+    border-color: var(--dt-color-border-focus);
+    box-shadow: 0 0 0 3px var(--dt-color-primary-light);
 }
 
 /* Editor panels */
 .dtf-editor-panel {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xs);
+    gap: var(--dt-spacing-xs);
     flex: 1;
     min-height: 0;
 }
@@ -68,10 +70,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background-color: var(--color-bg-secondary);
-    border-radius: var(--border-radius) var(--border-radius) 0 0;
-    border: 1px solid var(--color-border);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
+    background-color: var(--dt-color-bg-2);
+    border-radius: var(--dt-border-radius) var(--dt-border-radius) 0 0;
+    border: 1px solid var(--dt-color-border);
     border-bottom: none;
     flex-shrink: 0;
 }
@@ -79,24 +81,24 @@
 .dtf-panel-header label {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: var(--dt-color-text-1);
 }
 
 .dtf-panel-info {
     font-size: 0.75rem;
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
 }
 
 .dtf-editor-input, 
 .dtf-editor-output {
     flex: 1;
     min-height: 400px;
-    padding: var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: 0 0 var(--border-radius) var(--border-radius);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    padding: var(--dt-spacing-md);
+    border: 1px solid var(--dt-color-border);
+    border-radius: 0 0 var(--dt-border-radius) var(--dt-border-radius);
+    background-color: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
+    font-family: var(--dt-font-mono);
     font-size: 0.875rem;
     line-height: 1.5;
     resize: none;
@@ -107,12 +109,12 @@
 .dtf-editor-input:focus, 
 .dtf-editor-output:focus {
     outline: none;
-    border-color: var(--color-border-focus);
-    box-shadow: 0 0 0 3px var(--color-accent-light);
+    border-color: var(--dt-color-border-focus);
+    box-shadow: 0 0 0 3px var(--dt-color-primary-light);
 }
 
 .dtf-editor-output {
-    background-color: var(--color-bg-secondary);
+    background-color: var(--dt-color-bg-2);
     cursor: text;
 }
 
@@ -128,8 +130,8 @@
         justify-content: space-between;
     }
     
-    .dtf-btn-primary, 
-    .dtf-btn-secondary {
+    .dts-btn-primary, 
+    .dts-btn-secondary {
         width: 100%;
         justify-content: center;
     }

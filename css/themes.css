@@ -23,9 +23,13 @@
     
     /* ========== Semantic Colors ========== */
     --dt-color-success: #198754;
+    --dt-color-success-light: #d1e7dd;
     --dt-color-warning: #ffc107;
+    --dt-color-warning-light: #fff3cd;
     --dt-color-danger: #dc3545;
+    --dt-color-danger-light: #f8d7da;
     --dt-color-info: #0dcaf0;
+    --dt-color-info-light: #cff4fc;
     
     /* ========== Border Colors ========== */
     --dt-color-border: #dee2e6;
@@ -92,9 +96,13 @@
     
     /* ========== Semantic Colors ========== */
     --dt-color-success: #20c997;
+    --dt-color-success-light: #143228;
     --dt-color-warning: #fbbf24;
+    --dt-color-warning-light: #422d00;
     --dt-color-danger: #f87171;
+    --dt-color-danger-light: #421818;
     --dt-color-info: #38bdf8;
+    --dt-color-info-light: #0d2835;
     
     /* ========== Border Colors ========== */
     --dt-color-border: #2d2d4a;

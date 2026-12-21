@@ -4,40 +4,40 @@
 
 /* ============== Header ============== */
 .dts-header {
-    background-color: var(--color-bg-secondary);
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--dt-color-bg-2);
+    border-bottom: 1px solid var(--dt-color-border);
+    padding: var(--dt-spacing-md) var(--dt-spacing-lg);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-md);
-    height: var(--header-height);
+    gap: var(--dt-spacing-md);
+    height: var(--dt-header-height);
     position: sticky;
     top: 0;
     z-index: 100;
-    transition: background-color var(--transition-normal);
+    transition: background-color var(--dt-transition-normal);
 }
 
 .dts-header-left {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
     flex: 1;
 }
 
 .dts-header-title {
     font-size: 1.25rem;
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: var(--dt-color-text-1);
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--dt-spacing-sm);
     cursor: pointer;
-    transition: color var(--transition-fast);
+    transition: color var(--dt-transition-fast);
 }
 
 .dts-header-title:hover {
-    color: var(--color-accent);
+    color: var(--dt-color-primary);
 }
 
 .dts-header-title svg {
@@ -54,60 +54,60 @@
 
 .dts-search-container svg {
     position: absolute;
-    left: var(--spacing-sm);
+    left: var(--dt-spacing-sm);
     top: 50%;
     transform: translateY(-50%);
     width: 18px;
     height: 18px;
-    color: var(--color-text-muted);
+    color: var(--dt-color-text-3);
 }
 
 .dts-search-input {
     width: 100%;
-    padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) calc(var(--spacing-sm) * 4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-sm) var(--dt-spacing-sm) calc(var(--dt-spacing-sm) * 4);
+    border: 1px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius);
+    background-color: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
     font-size: 0.875rem;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: border-color var(--dt-transition-fast), box-shadow var(--dt-transition-fast);
 }
 
 .dts-search-input:focus {
     outline: none;
-    border-color: var(--color-border-focus);
-    box-shadow: 0 0 0 3px var(--color-accent-light);
+    border-color: var(--dt-color-border-focus);
+    box-shadow: 0 0 0 3px var(--dt-color-primary-light);
 }
 
 .dts-search-input::placeholder {
-    color: var(--color-text-muted);
+    color: var(--dt-color-text-3);
 }
 
 /* Header right - theme toggle */
 .dts-header-right {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--dt-spacing-sm);
 }
 
 /* Theme toggle button */
 .dts-theme-toggle {
     display: flex;
     align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    gap: var(--dt-spacing-xs);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
+    border: 1px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius);
+    background-color: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
     cursor: pointer;
     font-size: 0.875rem;
-    transition: all var(--transition-fast);
+    transition: all var(--dt-transition-fast);
 }
 
 .dts-theme-toggle:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent-light);
+    border-color: var(--dt-color-primary);
+    background-color: var(--dt-color-primary-light);
 }
 
 .dts-theme-toggle svg {
@@ -117,7 +117,7 @@
 
 .dts-theme-toggle .dts-theme-icon {
     display: block;
-    transition: transform var(--transition-fast);
+    transition: transform var(--dt-transition-fast);
 }
 
 .dts-theme-toggle .dts-sun {
@@ -139,7 +139,7 @@
 /* ============== Main Content ============== */
 .dts-main {
     flex: 1;
-    padding: var(--spacing-lg);
+    padding: var(--dt-spacing-lg);
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
@@ -154,23 +154,23 @@
 
 /* ============== Footer ============== */
 .dts-footer {
-    background-color: var(--color-bg-secondary);
-    border-top: 1px solid var(--color-border);
-    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--dt-color-bg-2);
+    border-top: 1px solid var(--dt-color-border);
+    padding: var(--dt-spacing-md) var(--dt-spacing-lg);
     text-align: center;
     font-size: 0.875rem;
-    color: var(--color-text-secondary);
-    transition: background-color var(--transition-normal);
+    color: var(--dt-color-text-2);
+    transition: background-color var(--dt-transition-normal);
 }
 
 .dts-app-version {
     display: inline-block;
-    background-color: var(--color-accent);
+    background-color: var(--dt-color-primary);
     color: white;
     font-size: 0.7rem;
     padding: 2px 8px;
     border-radius: 12px;
-    margin-left: var(--spacing-sm);
+    margin-left: var(--dt-spacing-sm);
     vertical-align: middle;
     font-weight: 500;
 }
@@ -180,7 +180,7 @@
     .dts-header {
         flex-wrap: wrap;
         height: auto;
-        padding: var(--spacing-md);
+        padding: var(--dt-spacing-md);
     }
     
     .dts-header-left {
@@ -192,13 +192,13 @@
         order: 2;
         max-width: 100%;
         width: 100%;
-        margin-top: var(--spacing-sm);
+        margin-top: var(--dt-spacing-sm);
     }
     
     .dts-header-right {
         position: absolute;
-        top: var(--spacing-md);
-        right: var(--spacing-md);
+        top: var(--dt-spacing-md);
+        right: var(--dt-spacing-md);
         order: 3;
     }
     
@@ -212,7 +212,7 @@
     }
     
     .dts-main {
-        padding: var(--spacing-md);
+        padding: var(--dt-spacing-md);
     }
 }
 

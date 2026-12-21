@@ -7,7 +7,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
     flex: 1;
     min-height: 0;
 }
@@ -16,22 +16,22 @@
 .dtc-csv-input-area {
     width: 100%;
     min-height: 300px;
-    padding: var(--spacing-md);
-    border: 2px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    padding: var(--dt-spacing-md);
+    border: 2px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius);
+    background: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
     font-size: 0.9em;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-family: var(--dt-font-mono);
     resize: vertical;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: border-color var(--dt-transition-fast), box-shadow var(--dt-transition-fast);
     outline: none;
     flex: 1;
 }
 
 .dtc-csv-input-area:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-light);
+    border-color: var(--dt-color-primary);
+    box-shadow: 0 0 0 3px var(--dt-color-primary-light);
 }
 
 [data-theme="dark"] .dtc-csv-input-area:focus {
@@ -43,16 +43,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
     flex-wrap: wrap;
-    margin-bottom: var(--spacing-md);
+    margin-bottom: var(--dt-spacing-md);
     flex-shrink: 0;
 }
 
 .dtc-search-box {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--dt-spacing-sm);
     flex: 1;
     min-width: 200px;
 }
@@ -60,25 +60,25 @@
 .dtc-search-box svg {
     width: 16px;
     height: 16px;
-    color: var(--color-text-muted);
+    color: var(--dt-color-text-3);
     flex-shrink: 0;
 }
 
 .dtc-search-box input {
     flex: 1;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background: var(--color-bg-primary);
-    color: var(--color-text-primary);
-    font-size: var(--font-size-base);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
+    border: 1px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius);
+    background: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
+    font-size: var(--dt-font-size-base);
     outline: none;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: border-color var(--dt-transition-fast), box-shadow var(--dt-transition-fast);
 }
 
 .dtc-search-box input:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-light);
+    border-color: var(--dt-color-primary);
+    box-shadow: 0 0 0 3px var(--dt-color-primary-light);
 }
 
 [data-theme="dark"] .dtc-search-box input:focus {
@@ -88,16 +88,16 @@
 .dtc-csv-actions {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
     flex-shrink: 0;
 }
 
 /* CSV Table Container */
 .dtc-csv-table-container {
     overflow-x: auto;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background: var(--color-bg-primary);
+    border: 1px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius);
+    background: var(--dt-color-bg-1);
     max-height: 500px;
     overflow-y: auto;
     flex: 1;
@@ -113,20 +113,20 @@
 .dtc-data-table thead {
     position: sticky;
     top: 0;
-    background: var(--color-bg-secondary);
+    background: var(--dt-color-bg-2);
     z-index: 1;
 }
 
 .dtc-data-table th,
 .dtc-data-table td {
-    padding: var(--spacing-sm) var(--spacing-md);
+    padding: var(--dt-spacing-sm) var(--dt-spacing-md);
     text-align: left;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--dt-color-border);
 }
 
 .dtc-data-table th {
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: var(--dt-color-text-1);
     white-space: nowrap;
 }
 
@@ -141,7 +141,7 @@
 .dtc-th-content {
     display: flex;
     align-items: center;
-    gap: var(--spacing-xs);
+    gap: var(--dt-spacing-xs);
     flex-shrink: 0;
     white-space: nowrap;
 }
@@ -150,11 +150,11 @@
     background: transparent;
     border: none;
     cursor: pointer;
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
     font-size: 0.9em;
     padding: 0;
     opacity: 0.6;
-    transition: opacity var(--transition-fast);
+    transition: opacity var(--dt-transition-fast);
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -166,41 +166,41 @@
 
 /* Filter Row */
 .dtc-filter-row {
-    background: var(--color-bg-tertiary);
+    background: var(--dt-color-bg-3);
 }
 
 .dtc-filter-row td {
-    padding: var(--spacing-xs);
-    border-bottom: 2px solid var(--color-border);
+    padding: var(--dt-spacing-xs);
+    border-bottom: 2px solid var(--dt-color-border);
 }
 
 .dtc-filter-row select,
 .dtc-filter-row input {
     width: 100%;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    border: 1px solid var(--color-border);
+    padding: var(--dt-spacing-xs) var(--dt-spacing-sm);
+    border: 1px solid var(--dt-color-border);
     border-radius: 4px;
-    background: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    background: var(--dt-color-bg-1);
+    color: var(--dt-color-text-1);
     font-size: 0.85em;
-    margin-bottom: var(--spacing-xs);
+    margin-bottom: var(--dt-spacing-xs);
 }
 
 .dtc-filter-row select:focus,
 .dtc-filter-row input:focus {
     outline: none;
-    border-color: var(--color-accent);
+    border-color: var(--dt-color-primary);
 }
 
 /* Column Filters Container */
 .dtc-column-filters {
     display: flex;
-    gap: var(--spacing-sm);
+    gap: var(--dt-spacing-sm);
     flex-wrap: wrap;
-    padding: var(--spacing-sm);
-    background: var(--color-bg-secondary);
-    border-radius: var(--border-radius);
-    margin-bottom: var(--spacing-md);
+    padding: var(--dt-spacing-sm);
+    background: var(--dt-color-bg-2);
+    border-radius: var(--dt-border-radius);
+    margin-bottom: var(--dt-spacing-md);
 }
 
 /* CSV Pagination */
@@ -208,23 +208,23 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-md);
+    gap: var(--dt-spacing-sm);
+    margin-top: var(--dt-spacing-md);
     flex-shrink: 0;
 }
 
 .dtc-page-info {
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
     font-size: 0.9em;
     min-width: 100px;
     text-align: center;
 }
 
 .dtc-row-info {
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
     font-size: 0.9em;
     text-align: center;
-    margin-top: var(--spacing-sm);
+    margin-top: var(--dt-spacing-sm);
     flex-shrink: 0;
 }
 
@@ -232,7 +232,7 @@
 .dtc-csv-input-pane.active {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
     flex: 1;
 }
 

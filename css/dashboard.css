@@ -6,14 +6,14 @@
 .dts-dashboard {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xl);
+    gap: var(--dt-spacing-xl);
 }
 
 .dts-category-section {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
-    animation: dts-fadeIn var(--transition-normal) ease-out;
+    gap: var(--dt-spacing-md);
+    animation: dts-fadeIn var(--dt-transition-normal) ease-out;
 }
 
 @keyframes dts-fadeIn {
@@ -30,12 +30,12 @@
 .dts-category-title {
     font-size: 1rem;
     font-weight: 600;
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--dt-spacing-sm);
 }
 
 .dts-category-title svg {
@@ -46,39 +46,39 @@
 .dts-tool-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--spacing-md);
+    gap: var(--dt-spacing-md);
 }
 
 /* Tool card */
 .dts-tool-card {
     display: flex;
     flex-direction: column;
-    padding: var(--spacing-lg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-lg);
-    background-color: var(--color-bg-tertiary);
+    padding: var(--dt-spacing-lg);
+    border: 1px solid var(--dt-color-border);
+    border-radius: var(--dt-border-radius-lg);
+    background-color: var(--dt-color-bg-3);
     text-decoration: none;
-    transition: all var(--transition-fast);
+    transition: all var(--dt-transition-fast);
     cursor: pointer;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--dt-shadow-sm);
 }
 
 .dts-tool-card:hover {
-    border-color: var(--color-accent);
-    box-shadow: var(--shadow-md);
+    border-color: var(--dt-color-primary);
+    box-shadow: var(--dt-shadow-md);
     transform: translateY(-2px);
 }
 
 .dts-tool-card:focus {
     outline: none;
-    box-shadow: 0 0 0 3px var(--color-accent-light);
+    box-shadow: 0 0 0 3px var(--dt-color-primary-light);
 }
 
 .dts-tool-icon {
     width: 48px;
     height: 48px;
-    margin-bottom: var(--spacing-md);
-    color: var(--color-accent);
+    margin-bottom: var(--dt-spacing-md);
+    color: var(--dt-color-primary);
 }
 
 .dts-tool-icon svg {
@@ -89,13 +89,13 @@
 .dts-tool-name {
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--color-text-primary);
-    margin-bottom: var(--spacing-xs);
+    color: var(--dt-color-text-1);
+    margin-bottom: var(--dt-spacing-xs);
 }
 
 .dts-tool-description {
     font-size: 0.875rem;
-    color: var(--color-text-secondary);
+    color: var(--dt-color-text-2);
     line-height: 1.4;
 }
 
