@@ -329,15 +329,15 @@ const SqlFormatter = (() => {
                 // FROM decreases indent (end of column list) and stays at base level
                 if (keyword === 'FROM') {
                     flushLine();
-                    indentLevel = Math.max(0, indentLevel - 1);
+                    indentLevel = 0; // Always reset to base level
                     addToken(token);
                     continue;
                 }
                 
-                // WHERE, GROUP BY, HAVING, ORDER BY stay at base level
+                // WHERE, HAVING stay at base level
                 if (['WHERE', 'HAVING'].includes(keyword)) {
                     flushLine();
-                    indentLevel = Math.max(0, indentLevel - 1);
+                    indentLevel = 0; // Always reset to base level
                     addToken(token);
                     continue;
                 }
@@ -358,7 +358,7 @@ const SqlFormatter = (() => {
                     // Only flush line if previous token wasn't a JOIN type
                     if (!isJoinType) {
                         flushLine();
-                        indentLevel = Math.max(0, indentLevel - 1);
+                        indentLevel = 0; // Always reset to base level
                     }
                     addToken(token);
                     continue;
@@ -366,7 +366,7 @@ const SqlFormatter = (() => {
                 
                 if (keyword === 'ON') {
                     flushLine();
-                    // ON can stay at current level for JOIN conditions
+                    indentLevel = 0; // ON stays at base level
                     addToken(token);
                     continue;
                 }
@@ -374,7 +374,7 @@ const SqlFormatter = (() => {
                 // ORDER BY stays at base level
                 if (keyword === 'ORDER' && nextToken && nextToken.type === 'keyword' && nextToken.value === 'BY') {
                     flushLine();
-                    indentLevel = Math.max(0, indentLevel - 1);
+                    indentLevel = 0; // Always reset to base level
                     addToken(token);
                     i++; // Skip BY token
                     addToken(tokens[i]);
@@ -384,7 +384,7 @@ const SqlFormatter = (() => {
                 // GROUP BY stays at base level
                 if (keyword === 'GROUP' && nextToken && nextToken.type === 'keyword' && nextToken.value === 'BY') {
                     flushLine();
-                    indentLevel = Math.max(0, indentLevel - 1);
+                    indentLevel = 0; // Always reset to base level
                     addToken(token);
                     i++; // Skip BY token
                     addToken(tokens[i]);
