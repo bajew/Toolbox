@@ -139,10 +139,11 @@
 /* ============== Main Content ============== */
 .dts-main {
     flex: 1;
-    padding: var(--dt-spacing-lg);
+    padding: var(--dt-spacing-lg) var(--dt-spacing-xl);
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .dts-main-content {
