@@ -315,43 +315,117 @@ const SqlFormatter = (() => {
             if (token.type === 'keyword') {
                 const keyword = token.value.toUpperCase();
                 
-                // Keywords that start new clauses with indentation
-                if (['SELECT', 'FROM', 'WHERE', 'JOIN', 'ON', 
-                    'GROUP BY', 'HAVING', 'ORDER BY', 'INSERT', 'UPDATE', 'DELETE',
-                    'SET', 'VALUES', 'WITH'].includes(keyword)) {
+                // SELECT starts the column list - increase indent for columns
+                if (keyword === 'SELECT') {
                     flushLine();
                     indentLevel++;
                     addToken(token);
                     continue;
                 }
                 
-                // Keywords that start new lines without extra indent
-                if (['AND', 'OR', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END',
-                    'CREATE', 'ALTER', 'DROP', 'EXEC', 'GO'].includes(keyword)) {
+                // FROM decreases indent (end of column list) and stays at base level
+                if (keyword === 'FROM') {
                     flushLine();
+                    indentLevel = Math.max(0, indentLevel - 1);
                     addToken(token);
                     continue;
                 }
                 
-                // Special handling for compound keywords
-                if (keyword === 'GROUP' && nextToken && nextToken.type === 'keyword' && nextToken.value === 'BY') {
+                // WHERE, GROUP BY, HAVING, ORDER BY stay at base level
+                if (['WHERE', 'HAVING'].includes(keyword)) {
                     flushLine();
+                    indentLevel = Math.max(0, indentLevel - 1);
                     addToken(token);
-                    i++; // Skip BY token
-                    addToken(tokens[i]);
                     continue;
                 }
                 
+                // JOIN and ON stay at base level
+                if (keyword === 'JOIN') {
+                    flushLine();
+                    indentLevel = Math.max(0, indentLevel - 1);
+                    addToken(token);
+                    continue;
+                }
+                
+                if (keyword === 'ON') {
+                    flushLine();
+                    // ON can stay at current level for JOIN conditions
+                    addToken(token);
+                    continue;
+                }
+                
+                // ORDER BY stays at base level
                 if (keyword === 'ORDER' && nextToken && nextToken.type === 'keyword' && nextToken.value === 'BY') {
                     flushLine();
+                    indentLevel = Math.max(0, indentLevel - 1);
                     addToken(token);
                     i++; // Skip BY token
                     addToken(tokens[i]);
                     continue;
                 }
                 
-                if (keyword === 'LEFT' || keyword === 'RIGHT' || keyword === 'INNER' || keyword === 'FULL' || keyword === 'OUTER') {
-                    // These can stay on the same line before JOIN
+                // GROUP BY stays at base level
+                if (keyword === 'GROUP' && nextToken && nextToken.type === 'keyword' && nextToken.value === 'BY') {
+                    flushLine();
+                    indentLevel = Math.max(0, indentLevel - 1);
+                    addToken(token);
+                    i++; // Skip BY token
+                    addToken(tokens[i]);
+                    continue;
+                }
+                
+                // CASE increases indent for WHEN clauses
+                if (keyword === 'CASE') {
+                    flushLine();
+                    indentLevel++;
+                    addToken(token);
+                    continue;
+                }
+                
+                // WHEN stays at current indent level
+                if (keyword === 'WHEN') {
+                    flushLine();
+                    addToken(token);
+                    continue;
+                }
+                
+                // THEN increases indent
+                if (keyword === 'THEN') {
+                    addToken(token);
+                    indentLevel++;
+                    continue;
+                }
+                
+                // ELSE and END decrease indent
+                if (keyword === 'ELSE') {
+                    indentLevel = Math.max(0, indentLevel - 1);
+                    flushLine();
+                    addToken(token);
+                    continue;
+                }
+                
+                if (keyword === 'END') {
+                    indentLevel = Math.max(0, indentLevel - 1);
+                    flushLine();
+                    addToken(token);
+                    continue;
+                }
+                
+                // AND, OR start new lines at current level
+                if (['AND', 'OR'].includes(keyword)) {
+                    flushLine();
+                    addToken(token);
+                    continue;
+                }
+                
+                // JOIN types (INNER, LEFT, RIGHT, etc.) stay on same line
+                if (['INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS'].includes(keyword)) {
+                    addToken(token);
+                    continue;
+                }
+                
+                // AS stays on same line
+                if (keyword === 'AS') {
                     addToken(token);
                     continue;
                 }
