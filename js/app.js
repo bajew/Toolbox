@@ -63,6 +63,14 @@ function initNavigation() {
         themeButton.addEventListener('click', toggleTheme);
     }
     
+    // Header title click - navigate to dashboard
+    const headerTitle = document.querySelector('.dts-header-title');
+    if (headerTitle) {
+        headerTitle.addEventListener('click', () => {
+            Router.navigateTo({ type: 'home' });
+        });
+    }
+    
     // Search functionality
     const searchInput = document.getElementById('search-input');
     if (searchInput) {
