@@ -1182,11 +1182,11 @@ function initCsvViewer() {
         // Update row info
         document.getElementById('csv-row-info').textContent = `Showing ${pagination.displayedRows} of ${pagination.totalRows.toLocaleString()} rows${globalSearch || Object.values(columnFilters).some(f => f.active) ? ' (filtered)' : ''}`;
         
-        // Setup event listeners
+        // Setup event listeners for dynamic elements only
         setupTableEvents();
     }
     
-    // Setup table event listeners
+    // Setup table event listeners (dynamic elements only - sort buttons and filters)
     function setupTableEvents() {
         // Sort buttons
         document.querySelectorAll('.sort-btn').forEach(btn => {
@@ -1254,77 +1254,79 @@ function initCsvViewer() {
                 }, 200);
             });
         });
-        
-        // Pagination buttons
-        document.getElementById('csv-first-page').addEventListener('click', () => {
+    }
+    
+    // Setup static event listeners (pagination, search, export) - only once
+    // Pagination buttons
+    document.getElementById('csv-first-page').addEventListener('click', () => {
+        currentPage = 0;
+        renderTable();
+    });
+    
+    document.getElementById('csv-prev-page').addEventListener('click', () => {
+        if (currentPage > 0) {
+            currentPage--;
+            renderTable();
+        }
+    });
+    
+    document.getElementById('csv-next-page').addEventListener('click', () => {
+        const totalPages = Math.ceil(sortedIndices.length / pageSize);
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            renderTable();
+        }
+    });
+    
+    document.getElementById('csv-last-page').addEventListener('click', () => {
+        const totalPages = Math.ceil(sortedIndices.length / pageSize);
+        currentPage = totalPages - 1;
+        renderTable();
+    });
+    
+    // Page size
+    document.getElementById('csv-page-size').addEventListener('change', (e) => {
+        pageSize = parseInt(e.target.value);
+        currentPage = 0;
+        renderTable();
+    });
+    
+    // Global search
+    const searchInput = document.getElementById('csv-search');
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            globalSearch = e.target.value;
             currentPage = 0;
             renderTable();
+        }, 200);
+    });
+    
+    // Clear filters
+    document.getElementById('csv-clear-filters-btn').addEventListener('click', () => {
+        globalSearch = '';
+        columnFilters = {};
+        searchInput.value = '';
+        
+        document.querySelectorAll('.filter-select').forEach(select => {
+            select.value = '';
         });
         
-        document.getElementById('csv-prev-page').addEventListener('click', () => {
-            if (currentPage > 0) {
-                currentPage--;
-                renderTable();
-            }
+        document.querySelectorAll('.filter-input').forEach(input => {
+            input.value = '';
         });
         
-        document.getElementById('csv-next-page').addEventListener('click', () => {
-            const totalPages = Math.ceil(sortedIndices.length / pageSize);
-            if (currentPage < totalPages - 1) {
-                currentPage++;
-                renderTable();
-            }
-        });
-        
-        document.getElementById('csv-last-page').addEventListener('click', () => {
-            const totalPages = Math.ceil(sortedIndices.length / pageSize);
-            currentPage = totalPages - 1;
-            renderTable();
-        });
-        
-        // Page size
-        document.getElementById('csv-page-size').addEventListener('change', (e) => {
-            pageSize = parseInt(e.target.value);
-            currentPage = 0;
-            renderTable();
-        });
-        
-        // Global search
-        const searchInput = document.getElementById('csv-search');
-        let searchTimeout;
-        searchInput.addEventListener('input', (e) => {
-            clearTimeout(searchTimeout);
-            searchTimeout = setTimeout(() => {
-                globalSearch = e.target.value;
-                currentPage = 0;
-                renderTable();
-            }, 200);
-        });
-        
-        // Clear filters
-        document.getElementById('csv-clear-filters-btn').addEventListener('click', () => {
-            globalSearch = '';
-            columnFilters = {};
-            searchInput.value = '';
-            
-            document.querySelectorAll('.filter-select').forEach(select => {
-                select.value = '';
-            });
-            
-            document.querySelectorAll('.filter-input').forEach(input => {
-                input.value = '';
-            });
-            
-            checkClearFiltersButton();
-            currentPage = 0;
-            renderTable();
-        });
-        
-        // Prevent multiple exports
-        let isExporting = false;
-        
-        // Export
-        document.getElementById('csv-export-btn').addEventListener('click', async () => {
+        checkClearFiltersButton();
+        currentPage = 0;
+        renderTable();
+    });
+    
+    // Prevent multiple exports
+    let isExporting = false;
+    
+    // Export
+    document.getElementById('csv-export-btn').addEventListener('click', async () => {
             if (!parsedData) return;
             if (isExporting) return; // Prevent multiple clicks
             
