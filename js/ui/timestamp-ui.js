@@ -206,21 +206,22 @@ function initTimestampConverter() {
         }
         
         const unit = tsUnit.value;
-        const result = TimestampConverter.timestampToDate(input, unit);
+        const result = TimestampConverter.process({ input, unit });
         
-        if (result.error) {
+        if (!result.success) {
             tsError.textContent = result.error;
             tsError.style.display = 'block';
             tsResult.style.display = 'none';
         } else {
             tsError.style.display = 'none';
             tsResult.style.display = 'block';
+            const r = result.results;
             tsResultContent.innerHTML = `
-                <div class="dtc-result-row"><span class="dtc-label">Detected Unit:</span> <span class="dtc-value">${result.unitLabel}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">ISO 8601 (UTC):</span> <span class="dtc-value">${result.isoUtc}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">ISO 8601 (Local):</span> <span class="dtc-value">${result.isoLocal}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">Readable (UTC ${result.timezoneUtc}):</span> <span class="dtc-value">${result.readableUtc}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">Readable (Local ${result.timezoneLocal}):</span> <span class="dtc-value">${result.readableLocal}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Detected Unit:</span> <span class="dtc-value">${r.unitLabel}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">ISO 8601 (UTC):</span> <span class="dtc-value">${r.isoUtc}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">ISO 8601 (Local):</span> <span class="dtc-value">${r.isoLocal}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Readable (UTC ${r.timezoneUtc}):</span> <span class="dtc-value">${r.readableUtc}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Readable (Local ${r.timezoneLocal}):</span> <span class="dtc-value">${r.readableLocal}</span></div>
             `;
         }
     });
@@ -249,22 +250,23 @@ function initTimestampConverter() {
         
         const timezone = dateTZ.value;
         const unit = dateUnit.value;
-        const result = TimestampConverter.dateToTimestamp(input, timezone, unit);
+        const result = TimestampConverter.processDateToTimestamp({ input, timezone, unit });
         
-        if (result.error) {
+        if (!result.success) {
             dateError.textContent = result.error;
             dateError.style.display = 'block';
             dateResult.style.display = 'none';
         } else {
             dateError.style.display = 'none';
             dateResult.style.display = 'block';
+            const r = result.results;
             const unitLabel = unit === 'seconds' ? 'seconds' : 'milliseconds';
             dateResultContent.innerHTML = `
-                <div class="dtc-result-row"><span class="dtc-label">Timestamp (${unitLabel}):</span> <span class="dtc-value dtc-highlight">${result.outputValue}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">Timestamp (milliseconds):</span> <span class="dtc-value">${result.timestampMilliseconds}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">Timestamp (seconds):</span> <span class="dtc-value">${result.timestampSeconds}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">ISO 8601 (UTC):</span> <span class="dtc-value">${result.isoUtc}</span></div>
-                <div class="dtc-result-row"><span class="dtc-label">Parsed as:</span> <span class="dtc-value">${result.readableLocal}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Timestamp (${unitLabel}):</span> <span class="dtc-value dtc-highlight">${r.outputValue}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Timestamp (milliseconds):</span> <span class="dtc-value">${r.timestampMilliseconds}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Timestamp (seconds):</span> <span class="dtc-value">${r.timestampSeconds}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">ISO 8601 (UTC):</span> <span class="dtc-value">${r.isoUtc}</span></div>
+                <div class="dtc-result-row"><span class="dtc-label">Parsed as:</span> <span class="dtc-value">${r.readableLocal}</span></div>
             `;
         }
     });
