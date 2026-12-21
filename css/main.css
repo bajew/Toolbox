@@ -631,6 +631,16 @@ footer {
     background-color: var(--color-accent-light);
 }
 
+.btn-primary:disabled, .btn-secondary:disabled, .btn-icon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary:disabled:hover, .btn-secondary:disabled:hover {
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-border);
+}
+
 .btn-primary svg, .btn-secondary svg {
     width: 16px;
     height: 16px;
