@@ -165,7 +165,7 @@ const Router = (() => {
         container.innerHTML = `
             <div class="tool-view" data-tool="${tool.id}">
                 <nav class="breadcrumb">
-                    <a href="#" class="breadcrumb-item">Dashboard</a>
+                    <button class="breadcrumb-item" onclick="Router.navigateTo({ type: 'home' })">Dashboard</button>
                     <span class="breadcrumb-separator">/</span>
                     <span class="breadcrumb-current">${tool.name}</span>
                 </nav>
