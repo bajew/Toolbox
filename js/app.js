@@ -31,16 +31,22 @@ document.addEventListener('DOMContentLoaded', () => {
  */
 function initTheme() {
     const savedTheme = localStorage.getItem('theme');
+    console.log('initTheme: Saved theme from localStorage:', savedTheme);
     
     if (savedTheme) {
         document.documentElement.setAttribute('data-theme', savedTheme);
         updateThemeButton(savedTheme);
+        console.log('Loaded saved theme:', savedTheme);
     } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         document.documentElement.setAttribute('data-theme', 'dark');
         updateThemeButton('dark');
+        console.log('Using system dark theme');
     } else {
         updateThemeButton('light');
+        console.log('Using light theme (default)');
     }
+    
+    console.log('Final theme attribute:', document.documentElement.getAttribute('data-theme'));
 }
 
 /**
@@ -63,12 +69,21 @@ function updateThemeButton(theme) {
  * Toggle theme between light and dark
  */
 function toggleTheme() {
+    console.log('=== Theme Toggle Clicked ===');
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     
+    console.log('Current theme:', currentTheme);
+    console.log('New theme:', newTheme);
+    
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
+    
+    console.log('Attribute set. Checking HTML:', document.documentElement.getAttribute('data-theme'));
+    console.log('LocalStorage:', localStorage.getItem('theme'));
+    
     updateThemeButton(newTheme);
+    console.log('=== Theme Toggle Complete ===');
 }
 
 /**
@@ -77,8 +92,16 @@ function toggleTheme() {
 function initNavigation() {
     // Theme toggle
     const themeButton = document.getElementById('theme-toggle');
+    console.log('initNavigation: Theme button element:', themeButton);
     if (themeButton) {
-        themeButton.addEventListener('click', toggleTheme);
+        themeButton.addEventListener('click', function(e) {
+            console.log('Event listener fired! Event:', e);
+            toggleTheme();
+        });
+        console.log('Event listener attached to theme toggle');
+    } else {
+        console.error('Theme toggle button NOT found!');
+        console.log('All buttons in page:', document.querySelectorAll('button'));
     }
     
     // Search functionality
