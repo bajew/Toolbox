@@ -833,9 +833,8 @@ footer {
 }
 
 .editor-input, .editor-output {
-    height: 400px;
-    min-height: 400px;
-    max-height: 400px;
+    flex: 1;
+    min-height: 200px;
     padding: var(--spacing-md);
     border: 1px solid var(--color-border);
     border-radius: 0 0 var(--border-radius) var(--border-radius);
@@ -844,7 +843,7 @@ footer {
     font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
     font-size: 0.875rem;
     line-height: 1.5;
-    resize: vertical;
+    resize: none;
     overflow-y: auto;
 }
 
@@ -898,14 +897,16 @@ footer {
     }
 }
 
-/* JSON Formatter specific */
-.json-formatter {
+/* Formatter containers */
+.json-formatter,
+.xml-formatter {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
     height: calc(100vh - 250px);
     min-height: 500px;
+    flex: 1;
 }
 
 /* Responsive */
